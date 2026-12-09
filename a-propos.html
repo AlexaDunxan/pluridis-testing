@@ -1,0 +1,702 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>À propos — Pluridis</title>
+    <meta
+      name="description"
+      content="Cinq ami.e.s, une compagnie : l'histoire de Pluridis, l'équipe, nos missions et valeurs, et nos créations avant Pluridis."
+    />
+
+    <!-- Fonts (Google Fonts). See README for self-hosting, which is better for GDPR. -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=Roboto+Condensed:wght@300;400;500;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Tells the CSS that JavaScript is on, so the entrance animations can
+         hide their elements from the very first frame (no flash on load) -->
+    <script>
+      document.documentElement.classList.add("js");
+    </script>
+
+    <link rel="stylesheet" href="css/styles.css" />
+    <link rel="stylesheet" href="css/nav-overlay.css" />
+    <link rel="stylesheet" href="css/a-propos.css" />
+  </head>
+  <body class="page-about">
+    <!-- =========================================================
+       HEADER / NAVIGATION (same as on every page)
+       ========================================================= -->
+    <header class="site-header">
+      <nav class="nav" aria-label="Navigation principale">
+        <div class="nav__left">
+          <button
+            class="nav__burger"
+            type="button"
+            aria-label="Ouvrir le menu"
+            aria-expanded="false"
+            aria-controls="nav-overlay"
+          >
+            <span></span><span></span><span></span>
+          </button>
+          <ul class="nav__links">
+            <li><a href="tick-tick-boom.html">Shows</a></li>
+            <li><a href="index.html#contact">Contact</a></li>
+            <!-- aria-current="page" marks the page we're on (shown with the red background) -->
+            <li><a href="a-propos.html" aria-current="page">À propos</a></li>
+          </ul>
+        </div>
+
+        <!-- Logo always goes back to the home page (keep href="index.html" on every page) -->
+        <a class="nav__logo" href="index.html">
+          <img src="images/logo.svg" alt="Pluridis — accueil" />
+        </a>
+
+        <a
+          class="btn btn--red nav__cta"
+          href="https://shop.utick.net/?pos=VOLTEREXTERNE&amp;module=ACTIVITYSERIEDETAILS&amp;s=094053F9-A3B0-7A21-5502-935686807B48"
+          target="_blank"
+          rel="noopener"
+          >Billetterie <span aria-hidden="true">→</span></a
+        >
+      </nav>
+    </header>
+
+    <main class="about">
+      <!-- Faint logo shapes in the background of the top of the page -->
+      <img class="about__bg-logo" src="images/logo-outline.svg" alt="" />
+
+      <!-- =========================================================
+           1. HERO — Qui sommes-nous ?
+           (fades in when the page loads, see a-propos.css section 2)
+           ========================================================= -->
+      <section class="about-hero">
+        <div class="container about-hero__inner">
+          <div class="about-hero__text">
+            <p class="eyebrow">Qui sommes-nous?</p>
+            <h1 class="about-hero__title">
+              <strong>Cinq ami.e.s</strong>
+              <span>Une compagnie.</span>
+            </h1>
+            <p class="about-hero__intro">
+              <strong>Pluridis</strong> est une jeune association de production
+              belge de théâtre et de comédie musicale. Notre ambition : faire
+              découvrir au public francophone un répertoire exigeant, souvent
+              anglo-saxon, avec un niveau de création professionnel.
+            </p>
+          </div>
+
+          <!-- Big red logo shape on the right -->
+          <img
+            class="about-hero__logo"
+            src="images/logo-symbol-red.svg"
+            alt=""
+          />
+        </div>
+      </section>
+
+      <!-- =========================================================
+           2. LIGNE DU TEMPS + NOTRE HISTOIRE
+           Elements with data-reveal fade in when scrolled to (js/main.js).
+           ========================================================= -->
+      <section class="history" id="histoire">
+        <div class="container history__inner">
+          <!-- Timeline: each <li> is one event. Hovering an event scales it up slightly.
+               class="is-current" = red star, class="is-future" = grey star -->
+          <ol class="timeline" data-reveal>
+            <li class="timeline__event">
+              <p class="timeline__date">2025</p>
+              <p class="timeline__text">
+                <em>Chicago</em>, un carton à l’Aula magna
+              </p>
+            </li>
+            <li class="timeline__event">
+              <p class="timeline__date">2026</p>
+              <p class="timeline__text">
+                <em>1984</em>, médaille d'argent au Trophée Royal
+              </p>
+            </li>
+            <li class="timeline__event">
+              <p class="timeline__date">21 juin 2026</p>
+              <p class="timeline__text">Naissance de Pluridis ASBL</p>
+            </li>
+            <li class="timeline__event is-current">
+              <p class="timeline__date">Février 2027</p>
+              <p class="timeline__text">
+                <em>tick, tick… BOOM!</em> Notre première production PLURIDIS
+              </p>
+            </li>
+            <li class="timeline__event is-future">
+              <p class="timeline__date">Et la suite?</p>
+              <p class="timeline__text">
+                Une comédie musicale et une pièce de théâtre par saison
+              </p>
+            </li>
+          </ol>
+
+          <div class="history__story">
+            <h2 class="history__title" data-reveal>Notre histoire?</h2>
+            <p class="history__text" data-reveal>
+              Tout commence au <strong>Théâtre Universitaire de Louvain</strong>
+              (TUL), autour de deux spectacles : la comédie musicale
+              <strong>Chicago</strong> en 2025, et notre adaptation de
+              <strong>1984 d'après George Orwell</strong>, médaille d'argent au
+              Trophée Royal en 2026.<br />
+              <strong>Forts de ces expériences</strong>, nous fondons l'ASBL en
+              juin 2026. Objectif : passer d'une troupe universitaire à une
+              structure professionnelle, et porter des projets de plus grande
+              ampleur.
+            </p>
+
+            <!-- White card: first professional production -->
+            <div class="production-card" data-reveal>
+              <!-- Official poster (images/affiche-tick-tick-boom.jpg) -->
+              <img
+                class="production-card__poster"
+                src="images/affiche-tick-tick-boom.jpg"
+                alt="Affiche de tick, tick… BOOM! à la Comédie Royale Claude Volter, du 12 au 20 février"
+              />
+
+              <div class="production-card__body">
+                <p class="production-card__label">
+                  Notre première production professionnelle
+                </p>
+                <p class="production-card__text">
+                  <strong>tick, tick… BOOM!</strong> de Jonathan Larson,
+                  l'auteur de <em>Rent</em>, sera présentée à la
+                  <strong>Comédie Claude Volter</strong> à Bruxelles en février
+                  2027, dans une traduction française inédite.
+                </p>
+                <div class="production-card__buttons">
+                  <a
+                    class="btn btn--red"
+                    href="https://shop.utick.net/?pos=VOLTEREXTERNE&amp;module=ACTIVITYSERIEDETAILS&amp;s=094053F9-A3B0-7A21-5502-935686807B48"
+                    target="_blank"
+                    rel="noopener"
+                    >Billetterie <span aria-hidden="true">→</span></a
+                  >
+                  <a class="btn btn--outline-dark" href="tick-tick-boom.html"
+                    >Le spectacle</a
+                  >
+                </div>
+              </div>
+
+              <svg
+                class="production-card__star star"
+                viewBox="0 0 51 45"
+                aria-hidden="true"
+              >
+                <path
+                  d="M21.3216 18.7394L15.7785 21.2369L5.0438 26.0713L1.79223 27.5426C0.313426 28.181 -0.360645 29.6392 0.191678 31.0764L0.218403 31.1421L0.254036 31.2051C0.770726 32.3139 1.9021 33.0049 3.22648 33.0049C3.43138 33.0049 3.62439 32.9838 3.81444 32.9523L3.90055 32.9418L3.97182 32.9182L4.11732 32.8866L4.18859 32.8761L4.27174 32.8551L7.31842 31.9933L16.8742 29.2872L12.7466 40.4272C12.1824 41.8775 13.0228 43.4618 14.6619 44.0056C15.0212 44.1344 15.4429 44.2079 15.8764 44.2079C17.091 44.2079 18.1867 43.601 18.742 42.621L25.9875 30.3328C26.0588 30.2041 26.2043 30.1069 26.3587 30.0649C26.3973 30.0543 26.4448 30.0543 26.4804 30.0543C26.5636 30.0543 26.7091 30.0754 26.8427 30.1621L31.8374 33.5146L32.559 34.0059L37.806 37.5318C38.4088 37.9259 39.071 38.1177 39.7688 38.1177C40.6241 38.1177 41.4436 37.8182 42.0672 37.2638C43.2342 36.1892 43.356 34.6443 42.382 33.483L34.1595 23.7382C34.0645 23.6226 34.0288 23.4728 34.0645 23.3362C34.1001 23.1864 34.2219 23.0472 34.3644 22.9841L48.3506 16.668C49.8562 16.0295 50.5302 14.5162 49.9393 13.0895C49.4345 11.9387 48.2556 11.2162 46.9193 11.2162C46.5689 11.2162 46.2215 11.2687 45.883 11.3633L33.2805 14.9208L35.858 7.98717L36.9894 4.94206L37.4111 3.80179C37.9872 2.32258 37.1587 0.756678 35.5195 0.212816C35.1246 0.0761934 34.7029 0 34.2813 0C33.0638 0 31.9799 0.60692 31.4157 1.57641L28.7075 6.17692L24.1702 13.8882L21.3216 18.7394ZM24.2509 13.7511L24.3617 13.8324L15.0868 7.0327L12.27 4.97581C11.0209 4.02812 9.24069 4.05932 7.9689 5.07818L7.91134 5.12593L7.86012 5.17995C6.9149 6.03954 6.647 7.23253 7.17252 8.30816C7.25386 8.47456 7.35223 8.62301 7.46033 8.76479L7.5054 8.83057L7.55825 8.87906L7.6487 8.98473L7.68786 9.03841L7.74266 9.0976L9.84572 11.23L18.5084 20.0075L26.4377 23.3131L24.2509 13.7511Z"
+                />
+              </svg>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           3. RENCONTREZ L'ÉQUIPE
+           Hovering (or clicking / tabbing to) a name on the left shows that
+           person's card on the right (js/a-propos.js).
+           The name's data-member must match the card's data-member.
+           ========================================================= -->
+      <section class="team" id="equipe">
+        <div class="container team__inner">
+          <div class="team__names-wrap" data-reveal>
+            <p class="eyebrow">Rencontrez l’équipe</p>
+            <ul class="team__names">
+              <li>
+                <button
+                  class="team__name is-active"
+                  type="button"
+                  data-member="sibyl"
+                >
+                  Sibyl Edison
+                </button>
+              </li>
+              <li>
+                <button class="team__name" type="button" data-member="brendan">
+                  Brendan Jacobs
+                </button>
+              </li>
+              <li>
+                <button class="team__name" type="button" data-member="theo">
+                  Théo Ramond
+                </button>
+              </li>
+              <li>
+                <button class="team__name" type="button" data-member="killian">
+                  Killian Rummens
+                </button>
+              </li>
+              <li>
+                <button class="team__name" type="button" data-member="clement">
+                  Clément Van den Eynde
+                </button>
+              </li>
+            </ul>
+          </div>
+
+          <!-- The cards, one per person, in the same order as the names.
+               The first person of the list is shown when the page opens
+               (js/a-propos.js); to change the order, move both the name
+               and the card. -->
+          <div class="team__cards" data-reveal>
+            <!-- Previous / next arrows (only shown on phones, see a-propos.css) -->
+            <button
+              class="team__arrow team__arrow--prev"
+              type="button"
+              aria-label="Membre précédent"
+            >
+              ←
+            </button>
+            <button
+              class="team__arrow team__arrow--next"
+              type="button"
+              aria-label="Membre suivant"
+            >
+              →
+            </button>
+
+            <!-- ⚠ À COMPLÉTER: photo, rôle, bio, liens -->
+            <article class="member-card is-active" data-member="sibyl">
+              <div class="member-card__photo">
+                <!-- <img src="images/team/sibyl.jpg" alt="Sibyl Edison"> -->
+                <img class="member-card__arch" src="images/arch.svg" alt="" />
+              </div>
+              <h3 class="visually-hidden">Sibyl Edison</h3>
+              <p class="member-card__role">
+                Responsable communication et médias
+              </p>
+              <p class="member-card__bio">
+                Passée par l'UCLouvain, Sibyl Edison a assuré la communication
+                de Chicago (2025). Chez Pluridis, elle définit la stratégie de
+                communication, gère les réseaux sociaux, crée et diffuse les
+                contenus et veille à l'image de l'association, et s’occupe de la
+                création graphique.
+              </p>
+              <p class="member-card__links"></p>
+            </article>
+
+            <!-- ⚠ À COMPLÉTER: photo, rôle, bio, liens -->
+            <article class="member-card" data-member="brendan">
+              <div class="member-card__photo">
+                <!-- <img src="images/team/brendan.jpg" alt="Brendan Jacobs"> -->
+                <img class="member-card__arch" src="images/arch.svg" alt="" />
+              </div>
+              <h3 class="visually-hidden">Brendan Jacobs</h3>
+              <p class="member-card__role">
+                Président · directeur de production
+              </p>
+              <p class="member-card__bio">
+                Ancien président du Théâtre Universitaire de Louvain, Brendan
+                Jacobs a produit la comédie musicale Chicago à l'Aula Magna en
+                2025, puis cosigné l'adaptation et la mise en scène de 1984
+                d'après George Orwell, médaille d'argent au Trophée Royal.
+                Président et producteur de Pluridis, il pilote les relations
+                avec les salles, les artistes et les partenaires, ainsi que
+                l'administration et le budget. Il a notamment obtenu les droits
+                de tick, tick… BOOM! et signé la convention avec la Comédie
+                Claude Volter.
+              </p>
+              <p class="member-card__links"></p>
+            </article>
+
+            <article class="member-card" data-member="theo">
+              <div class="member-card__photo">
+                <!-- <img src="images/team/theo.jpg" alt="Théo Ramond"> -->
+                <img class="member-card__arch" src="images/arch.svg" alt="" />
+              </div>
+              <h3 class="visually-hidden">Théo Ramond</h3>
+              <p class="member-card__role">
+                Trésorier · co-directeur artistique · directeur des
+                collaborations
+              </p>
+              <p class="member-card__bio">
+                Metteur en scène, comédien et scénographe, Théo Ramond joue
+                depuis l'adolescence. En 2026, il cosigne 1984, médaille
+                d'argent au Trophée Royal, prix du public au festival
+                Universatil, prix du public et coup de cœur du jury au festival
+                Acthéa. Chez Pluridis, il porte la vision artistique et signe la
+                mise en scène et la scénographie de tick, tick… BOOM!.
+              </p>
+              <!-- ⚠ Check the two URLs with Théo -->
+              <p class="member-card__links">
+                <a href="https://théoramond.com" target="_blank" rel="noopener"
+                  >théoramond.com</a
+                >
+                ·
+                <a
+                  href="https://www.instagram.com/ttheormd/"
+                  target="_blank"
+                  rel="noopener"
+                  >@ttheormd</a
+                >
+              </p>
+            </article>
+
+            <!-- ⚠ À COMPLÉTER: photo, rôle, bio, liens -->
+            <article class="member-card" data-member="killian">
+              <div class="member-card__photo">
+                <!-- <img src="images/team/killian.jpg" alt="Killian Rummens"> -->
+                <img class="member-card__arch" src="images/arch.svg" alt="" />
+              </div>
+              <h3 class="visually-hidden">Killian Rummens</h3>
+              <p class="member-card__role">
+                Co-directeur artistique · directeur lumière
+              </p>
+              <p class="member-card__bio">
+                Créateur lumière et metteur en scène, Killian Rummens s'est
+                d'abord formé comme comédien avant de se tourner vers la
+                lumière. Ses éclairages de 1984 et de L'Abattage rituel de Gorge
+                Mastromas ont chacun reçu le prix de la meilleure lumière, et il
+                éclaire aussi bien du théâtre que du concert ou du clown. Il
+                cosigne la mise en scène de 1984, prix de la meilleure mise en
+                scène, et de Fracassés de Kae Tempest. Diplômé en philosophie,
+                politique et économie, il poursuit un master en éthique à
+                l'UCLouvain. Chez Pluridis, il est co-directeur artistique et
+                signe la lumière de toutes les productions.
+              </p>
+              <p class="member-card__links">
+                <a
+                  href="https://www.linkedin.com/in/killian-rummens"
+                  target="_blank"
+                  rel="noopener"
+                  >Linkedin</a
+                >
+              </p>
+            </article>
+
+            <!-- ⚠ À COMPLÉTER: photo, rôle, bio, liens -->
+            <article class="member-card" data-member="clement">
+              <div class="member-card__photo">
+                <!-- <img src="images/team/clement.jpg" alt="Clément Van den Eynde"> -->
+                <img class="member-card__arch" src="images/arch.svg" alt="" />
+              </div>
+              <h3 class="visually-hidden">Clément Van den Eynde</h3>
+              <p class="member-card__role">
+                Directeur technique · référent son
+              </p>
+              <p class="member-card__bio">
+                Ingénieur civil électricien formé à l'École polytechnique de
+                Louvain, Clément Van den Eynde s'est ensuite tourné vers le son
+                et poursuit un master en sonorisation de spectacle à l'IAD.
+                Sound designer et ingénieur du son façade de Chicago à l'Aula
+                Magna, il a aussi travaillé avec Tobiarts Production sur la
+                comédie musicale L'Île au trésor. Depuis 2021, il sonorise des
+                concerts et des spectacles pour des associations et des
+                productions indépendantes. Musicien multi-instrumentiste, il est
+                chez Pluridis directeur technique et référent son.
+              </p>
+              <p class="member-card__links"></p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           4. MISSIONS ET VALEURS
+           Everything here plays a bigger entrance animation when the section
+           scrolls into view (js/a-propos.js adds "is-in" to the section).
+           --d on an element = how long it waits before animating.
+           ========================================================= -->
+      <section class="missions">
+        <div class="container missions__inner">
+          <div class="missions__left">
+            <p class="eyebrow anim-fade" style="--d: 0s">Missions et valeurs</p>
+            <h2 class="missions__title">
+              <span class="anim-line"
+                ><strong style="--d: 0.1s">Faire vivre la scène,</strong></span
+              >
+              <span class="anim-line"
+                ><span style="--d: 0.25s">et la rendre</span></span
+              >
+              <span class="anim-line"
+                ><span style="--d: 0.4s">accessible.</span></span
+              >
+            </h2>
+            <p class="missions__text anim-fade" style="--d: 0.6s">
+              <strong>Nous produisons et diffusons</strong> du théâtre, de la
+              comédie musicale, de la musique live et des formes
+              pluridisciplinaires. Pour soutenir la création, faire émerger des
+              artistes, ouvrir l'accès à la culture et créer la rencontre entre
+              le public et les artistes.
+            </p>
+
+            <div class="missions__stars" aria-hidden="true">
+              <svg
+                class="star star--white anim-spin"
+                style="--d: 0.9s"
+                viewBox="0 0 51 45"
+              >
+                <path
+                  d="M21.3216 18.7394L15.7785 21.2369L5.0438 26.0713L1.79223 27.5426C0.313426 28.181 -0.360645 29.6392 0.191678 31.0764L0.218403 31.1421L0.254036 31.2051C0.770726 32.3139 1.9021 33.0049 3.22648 33.0049C3.43138 33.0049 3.62439 32.9838 3.81444 32.9523L3.90055 32.9418L3.97182 32.9182L4.11732 32.8866L4.18859 32.8761L4.27174 32.8551L7.31842 31.9933L16.8742 29.2872L12.7466 40.4272C12.1824 41.8775 13.0228 43.4618 14.6619 44.0056C15.0212 44.1344 15.4429 44.2079 15.8764 44.2079C17.091 44.2079 18.1867 43.601 18.742 42.621L25.9875 30.3328C26.0588 30.2041 26.2043 30.1069 26.3587 30.0649C26.3973 30.0543 26.4448 30.0543 26.4804 30.0543C26.5636 30.0543 26.7091 30.0754 26.8427 30.1621L31.8374 33.5146L32.559 34.0059L37.806 37.5318C38.4088 37.9259 39.071 38.1177 39.7688 38.1177C40.6241 38.1177 41.4436 37.8182 42.0672 37.2638C43.2342 36.1892 43.356 34.6443 42.382 33.483L34.1595 23.7382C34.0645 23.6226 34.0288 23.4728 34.0645 23.3362C34.1001 23.1864 34.2219 23.0472 34.3644 22.9841L48.3506 16.668C49.8562 16.0295 50.5302 14.5162 49.9393 13.0895C49.4345 11.9387 48.2556 11.2162 46.9193 11.2162C46.5689 11.2162 46.2215 11.2687 45.883 11.3633L33.2805 14.9208L35.858 7.98717L36.9894 4.94206L37.4111 3.80179C37.9872 2.32258 37.1587 0.756678 35.5195 0.212816C35.1246 0.0761934 34.7029 0 34.2813 0C33.0638 0 31.9799 0.60692 31.4157 1.57641L28.7075 6.17692L24.1702 13.8882L21.3216 18.7394ZM24.2509 13.7511L24.3617 13.8324L15.0868 7.0327L12.27 4.97581C11.0209 4.02812 9.24069 4.05932 7.9689 5.07818L7.91134 5.12593L7.86012 5.17995C6.9149 6.03954 6.647 7.23253 7.17252 8.30816C7.25386 8.47456 7.35223 8.62301 7.46033 8.76479L7.5054 8.83057L7.55825 8.87906L7.6487 8.98473L7.68786 9.03841L7.74266 9.0976L9.84572 11.23L18.5084 20.0075L26.4377 23.3131L24.2509 13.7511Z"
+                />
+              </svg>
+              <svg
+                class="star star--red anim-spin"
+                style="--d: 1.05s"
+                viewBox="0 0 51 45"
+              >
+                <path
+                  d="M21.3216 18.7394L15.7785 21.2369L5.0438 26.0713L1.79223 27.5426C0.313426 28.181 -0.360645 29.6392 0.191678 31.0764L0.218403 31.1421L0.254036 31.2051C0.770726 32.3139 1.9021 33.0049 3.22648 33.0049C3.43138 33.0049 3.62439 32.9838 3.81444 32.9523L3.90055 32.9418L3.97182 32.9182L4.11732 32.8866L4.18859 32.8761L4.27174 32.8551L7.31842 31.9933L16.8742 29.2872L12.7466 40.4272C12.1824 41.8775 13.0228 43.4618 14.6619 44.0056C15.0212 44.1344 15.4429 44.2079 15.8764 44.2079C17.091 44.2079 18.1867 43.601 18.742 42.621L25.9875 30.3328C26.0588 30.2041 26.2043 30.1069 26.3587 30.0649C26.3973 30.0543 26.4448 30.0543 26.4804 30.0543C26.5636 30.0543 26.7091 30.0754 26.8427 30.1621L31.8374 33.5146L32.559 34.0059L37.806 37.5318C38.4088 37.9259 39.071 38.1177 39.7688 38.1177C40.6241 38.1177 41.4436 37.8182 42.0672 37.2638C43.2342 36.1892 43.356 34.6443 42.382 33.483L34.1595 23.7382C34.0645 23.6226 34.0288 23.4728 34.0645 23.3362C34.1001 23.1864 34.2219 23.0472 34.3644 22.9841L48.3506 16.668C49.8562 16.0295 50.5302 14.5162 49.9393 13.0895C49.4345 11.9387 48.2556 11.2162 46.9193 11.2162C46.5689 11.2162 46.2215 11.2687 45.883 11.3633L33.2805 14.9208L35.858 7.98717L36.9894 4.94206L37.4111 3.80179C37.9872 2.32258 37.1587 0.756678 35.5195 0.212816C35.1246 0.0761934 34.7029 0 34.2813 0C33.0638 0 31.9799 0.60692 31.4157 1.57641L28.7075 6.17692L24.1702 13.8882L21.3216 18.7394ZM24.2509 13.7511L24.3617 13.8324L15.0868 7.0327L12.27 4.97581C11.0209 4.02812 9.24069 4.05932 7.9689 5.07818L7.91134 5.12593L7.86012 5.17995C6.9149 6.03954 6.647 7.23253 7.17252 8.30816C7.25386 8.47456 7.35223 8.62301 7.46033 8.76479L7.5054 8.83057L7.55825 8.87906L7.6487 8.98473L7.68786 9.03841L7.74266 9.0976L9.84572 11.23L18.5084 20.0075L26.4377 23.3131L24.2509 13.7511Z"
+                />
+              </svg>
+            </div>
+
+            <p class="missions__box anim-rise" style="--d: 1.2s">
+              <strong>Nous croisons les disciplines</strong> et travaillons avec
+              des artistes de tous horizons. Nous voulons des spectacles qui
+              portent un message, font débat et restent accessibles au plus
+              grand nombre.
+            </p>
+          </div>
+
+          <!-- The four values -->
+          <ol class="values">
+            <li class="value value--bold" style="--d: 0.35s">
+              <span class="value__number">01.</span>
+              <span class="value__word">Exigence artistique</span>
+            </li>
+            <li class="value value--light value--right" style="--d: 0.55s">
+              <span class="value__number">02.</span>
+              <span class="value__word">Transparence</span>
+            </li>
+            <li class="value value--bold" style="--d: 0.75s">
+              <span class="value__number">03.</span>
+              <span class="value__word">Engagement</span>
+            </li>
+            <li class="value value--red value--right" style="--d: 0.95s">
+              <span class="value__number">04.</span>
+              <span class="value__word">Équité</span>
+            </li>
+          </ol>
+
+          <div class="ambitions">
+            <h3 class="ambitions__title anim-fade" style="--d: 0.3s">
+              Nos ambitions ?
+            </h3>
+            <ul class="ambitions__list">
+              <li class="pill anim-pop" style="--d: 0.5s">
+                Deux créations par saison
+              </li>
+              <li class="pill anim-pop" style="--d: 0.6s">
+                Répertoire anglo-saxon exigeant
+              </li>
+              <li class="pill anim-pop" style="--d: 0.7s">
+                Niveau professionnel
+              </li>
+              <li class="pill anim-pop" style="--d: 0.8s">
+                Tarifs accessibles
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           5. NOS CRÉATIONS — before Pluridis
+           ========================================================= -->
+      <section class="creations">
+        <div class="container">
+          <header class="creations__header">
+            <p class="eyebrow" data-reveal>Nos créations</p>
+            <h2 class="creations__title" data-reveal>
+              <strong>Avant Pluridis,</strong> déjà sur scène.
+            </h2>
+            <p class="creations__intro" data-reveal>
+              <strong>Avant de fonder Pluridis,</strong> l'équipe a créé
+              ensemble quatre spectacles au Théâtre Universitaire de Louvain
+              (TUL), entre 2024 et 2026. Neuf distinctions plus tard, l'envie de
+              passer à l'échelle professionnelle était là.
+            </p>
+          </header>
+
+          <!-- One card per show. The photo sits behind the text with a red filter;
+               hovering the card clears the filter and fades the text (a-propos.css section 6);
+               the "Lire les infos" button brings the text back while the cursor stays on the card.
+               Awards are pills; class="pill--highlight" = red pill -->
+          <div class="creations__list">
+            <article class="creation-card" data-reveal>
+              <img
+                class="creation-card__photo"
+                src="images/creations/1984.jpg"
+                alt="Photo du spectacle 1984"
+              />
+              <p class="creation-card__meta">
+                2026 · Théâtre Blocry, Louvain-la-Neuve
+              </p>
+              <h3 class="creation-card__title">1984</h3>
+              <p class="creation-card__author">D'après George Orwell</p>
+              <p class="creation-card__credits">
+                Adaptation et mise en scène (Théo Ramond, Killian Rummens,
+                Brendan Jacobs), décor (Théo), lumière (Killian).
+              </p>
+              <ul class="creation-card__awards">
+                <li class="pill pill--small pill--highlight">
+                  Médaille d’argent au Trophée Royal
+                </li>
+                <li class="pill pill--small">Prix du public : Universatil</li>
+                <li class="pill pill--small">Prix du public : Acthéa</li>
+                <li class="pill pill--small">Coup de coeur Jury : Acthéa</li>
+                <li class="pill pill--small">Meilleure mise en scène</li>
+                <li class="pill pill--small">Meilleure lumière</li>
+              </ul>
+              <button
+                class="creation-card__read"
+                type="button"
+                aria-pressed="false"
+              >
+                Lire les infos
+              </button>
+            </article>
+
+            <article class="creation-card" data-reveal>
+              <img
+                class="creation-card__photo"
+                src="images/creations/chicago.jpg"
+                alt="Photo du spectacle Chicago"
+              />
+              <p class="creation-card__meta">
+                2025 · Aula Magna, Louvain-la-Neuve
+              </p>
+              <h3 class="creation-card__title">Chicago</h3>
+              <p class="creation-card__author">Kander, Ebb, Fosse</p>
+              <p class="creation-card__credits">
+                Production (Brendan), scénographie et assistanat à la mise en
+                scène (Théo), son (Clément), assistanat lumière (Killian),
+                communication (Sibyl)
+              </p>
+              <ul class="creation-card__awards">
+                <li class="pill pill--small">
+                  Première comédie musicale du TUL
+                </li>
+              </ul>
+              <button
+                class="creation-card__read"
+                type="button"
+                aria-pressed="false"
+              >
+                Lire les infos
+              </button>
+            </article>
+
+            <article class="creation-card" data-reveal>
+              <img
+                class="creation-card__photo"
+                src="images/creations/abattage-rituel.jpg"
+                alt="Photo du spectacle L'Abattage rituel de Gorge Mastromas"
+              />
+              <p class="creation-card__meta">2025 · Théâtre Blocry</p>
+              <h3 class="creation-card__title creation-card__title--long">
+                L'Abattage rituel de Gorge Mastromas
+              </h3>
+              <p class="creation-card__author">Dennis Kelly</p>
+              <p class="creation-card__credits">
+                Rôle-titre (Théo), lumière et assistanat à la mise en scène
+                (Killian).
+              </p>
+              <ul class="creation-card__awards">
+                <li class="pill pill--small">Meilleure lumière</li>
+                <li class="pill pill--small">Meilleure mise en scène</li>
+              </ul>
+              <button
+                class="creation-card__read"
+                type="button"
+                aria-pressed="false"
+              >
+                Lire les infos
+              </button>
+            </article>
+
+            <article class="creation-card" data-reveal>
+              <img
+                class="creation-card__photo"
+                src="images/creations/fracasses.jpg"
+                alt="Photo du spectacle Fracassés"
+              />
+              <p class="creation-card__meta">
+                2024 · Ferme du Biéreau, Louvain-la-Neuve
+              </p>
+              <h3 class="creation-card__title">Fracassés</h3>
+              <p class="creation-card__author">Kate Tempest</p>
+              <p class="creation-card__credits">
+                Mise en scène (Killian, avec Luna Finne), rôle de Danny (Théo).
+              </p>
+              <ul class="creation-card__awards">
+                <li class="pill pill--small">
+                  Meilleur spectacle : festival Universatil
+                </li>
+              </ul>
+              <button
+                class="creation-card__read"
+                type="button"
+                aria-pressed="false"
+              >
+                Lire les infos
+              </button>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- =========================================================
+       FOOTER (same as on every page)
+       ========================================================= -->
+    <footer class="site-footer">
+      <div class="container">
+        <a class="site-footer__logo-link" href="index.html">
+          <img
+            class="site-footer__logo"
+            src="images/logo.svg"
+            alt="Pluridis — accueil"
+          />
+        </a>
+
+        <div class="site-footer__row">
+          <ul class="site-footer__links">
+            <li><a href="tick-tick-boom.html">tick, tick… BOOM!</a></li>
+            <li><a href="a-propos.html#histoire">Notre histoire</a></li>
+            <li><a href="index.html#contact">Contact</a></li>
+            <li>
+              <a
+                href="https://www.instagram.com/pluridis.asbl/"
+                target="_blank"
+                rel="noopener"
+                >Instagram</a
+              >
+            </li>
+            <li><a href="mentions-legales.html">Mentions légales</a></li>
+          </ul>
+          <p class="site-footer__credit">
+            Web design:
+            <a
+              href="https://sirine-hospied.vercel.app/"
+              target="_blank"
+              rel="noopener"
+              >Sirine Hospied</a
+            >
+          </p>
+        </div>
+
+        <p class="site-footer__legal">
+          <strong>Pluridis ASBL</strong> · Avenue Prince Charles de Lorraine 41,
+          1420 Braine-l’Alleud · N° d’entreprise 1039.261.166 · RPM Brabant
+          wallon · pluridisasbl@gmail.com · +32 478 05 12 09
+        </p>
+      </div>
+    </footer>
+
+    <!-- The burger menu: add these two files (CSS above, JS here) to every page -->
+    <script src="js/nav-overlay.js"></script>
+    <script src="js/main.js"></script>
+    <!-- Scripts for this page only: team cards + missions animation -->
+    <script src="js/a-propos.js"></script>
+  </body>
+</html>

@@ -1,0 +1,1175 @@
+/* ==========================================================================
+   PLURIDIS — Tick, tick… BOOM! page (the "Shows" page)
+   Uses the buttons, header and footer from styles.css (load it first).
+   Colours and fonts follow the project doc "ttb-page-couleurs-retenues".
+   --------------------------------------------------------------------------
+   Contents
+     1. Page colours & fonts (tokens) + background
+     2. Shared bits (labels, countdown)
+     3. Hero
+     4. Layout: sticky booking panel + content
+     5. Booking panel
+     6. Content: spectacle, teaser, quote
+     7. Distribution
+     8. Équipe créative
+     9. Dates
+    10. Coulisses
+    11. Closing banner (with the show's credits)
+    12. Footer
+    13. Responsive
+   ========================================================================== */
+
+/* 1. PAGE COLOURS & FONTS + BACKGROUND
+   ========================================================================== */
+.page-ttb {
+  --night-top: #0e0a1c;
+  --night-bottom: #1a1036;
+  --indigo: #4b5de4; /* the poster's blue */
+  --violet: #2b1747;
+  --mint: #cbf3e1; /* accents, "tic, tic, tic…" */
+  --text: #e8f6ef;
+  --text-soft: rgba(232, 246, 239, 0.72);
+  --line: rgba(203, 243, 225, 0.18);
+  --footer-bg: #08060f;
+
+  --font-wide: "Unbounded", "Arial Black", sans-serif; /* big names, numbers */
+  --font-serif: "Fraunces", Georgia, serif; /* italic lines, names */
+  --font-body:
+    "Archivo", "Helvetica Neue", Arial, sans-serif; /* running text */
+
+  --panel-width: 460px;
+
+  /* Page background: base colours + strength of each light halo (0 to 1) */
+  --bg-top: var(--night-top);
+  --bg-bottom: var(--night-bottom);
+  --halo-indigo-top: 0.75;
+  --halo-mint: 0.16;
+  --halo-indigo-middle: 0.45;
+  --halo-red: 0.2;
+  --halo-lilac: 0; /* extra glow behind the content, off by default */
+
+  /* Booking panel colours (top → bottom) */
+  --panel-top: #281c5a;
+  --panel-bottom: #4a34a8;
+  /* Glows inside the panel, for depth (0 = off, 1 = full) */
+  --panel-glow-indigo: 0; /* big indigo light, lower part */
+  --panel-glow-red: 0; /* warm hint, top corner */
+  --panel-edge-shadow: 0; /* dark shading along the right edge */
+
+  background-color: var(--footer-bg);
+  color: var(--text);
+}
+
+/* LIGHTER BACKGROUND (iteration): on when <body> has the class "bg-light".
+   Remove that class in tick-tick-boom.html to go back to the darker version. */
+.page-ttb.bg-light {
+  --bg-top: #2a2058;
+  --bg-bottom: #3d2c80;
+  /* brighter light patches */
+  --halo-indigo-top: 1;
+  --halo-mint: 0.34;
+  --halo-indigo-middle: 0.85;
+  --halo-red: 0.32;
+  --halo-lilac: 0.3;
+  /* darker panel, so it stands out against the lighter page */
+  --panel-top: #110b28;
+  --panel-bottom: #1d1546;
+  /* depth inside the panel */
+  --panel-glow-indigo: 0.55;
+  --panel-glow-red: 0.22;
+  --panel-edge-shadow: 0.45;
+}
+
+/* One background for the whole page: night blue with blurred light halos */
+.ttb {
+  position: relative;
+  overflow: clip; /* clips the tilted banner */
+  background:
+    radial-gradient(
+      70% 18% at 12% 3%,
+      rgba(75, 93, 228, var(--halo-indigo-top)),
+      rgba(75, 93, 228, 0) 100%
+    ),
+    radial-gradient(
+      55% 14% at 92% 30%,
+      rgba(203, 243, 225, var(--halo-mint)),
+      rgba(203, 243, 225, 0) 100%
+    ),
+    radial-gradient(
+      60% 16% at 10% 58%,
+      rgba(75, 93, 228, var(--halo-indigo-middle)),
+      rgba(75, 93, 228, 0) 100%
+    ),
+    radial-gradient(
+      55% 18% at 72% 50%,
+      rgba(150, 130, 255, var(--halo-lilac)),
+      rgba(150, 130, 255, 0) 100%
+    ),
+    radial-gradient(
+      60% 16% at 85% 86%,
+      rgba(244, 0, 0, var(--halo-red)),
+      rgba(244, 0, 0, 0) 100%
+    ),
+    linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
+}
+
+/* Faint Pluridis logo, fixed to the screen (same as on À propos) */
+.ttb__bg-logo {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  width: max(95vw, 110vh); /* bigger = more zoomed in */
+  max-width: none;
+  opacity: 0.07;
+  transform: translate(-50%, -50%) rotate(-12deg);
+  pointer-events: none;
+}
+
+/* Fade at the bottom of the page into the footer's dark colour,
+   so the footer has no hard edge. Taller = longer, softer fade. */
+.ttb::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 0;
+  height: 320px;
+  background: linear-gradient(to bottom, transparent, var(--footer-bg));
+  pointer-events: none;
+}
+
+.ttb > section,
+.ttb-body {
+  position: relative; /* above the background logo and the bottom fade */
+  z-index: 1;
+}
+
+/* 2. SHARED BITS
+   ========================================================================== */
+
+/* Small spaced-out label ("LE SPECTACLE", "RÉSERVATIONS"…) */
+.ttb-label {
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--mint);
+}
+
+/* Countdown tiles (filled in live by js/tick-tick-boom.js) */
+.countdown {
+  display: flex;
+  gap: 0.6rem;
+}
+
+.countdown__tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 14px;
+  text-align: center;
+}
+
+.countdown__value {
+  font-variant-numeric: tabular-nums; /* digits don't jiggle as they change */
+  line-height: 1;
+}
+
+.countdown__label {
+  margin-top: 0.4rem;
+  font-family: var(--font-body);
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+/* Hero version: dark tiles, white seconds tile with red digits */
+.countdown--hero {
+  gap: 1.4rem;
+  margin-top: min(2.2rem, 3.5vh);
+}
+
+.countdown--hero .countdown__tile {
+  width: min(118px, 12vh);
+  height: min(104px, 10.5vh);
+  background-color: rgba(20, 14, 44, 0.75);
+}
+
+.countdown--hero .countdown__value {
+  font-family: var(--font-main);
+  font-size: min(2.9rem, 5vh);
+  font-weight: 800;
+}
+
+.countdown--hero .countdown__label {
+  font-size: 0.8rem;
+}
+
+.countdown--hero .countdown__tile--accent {
+  border-color: var(--white);
+  background-color: var(--white);
+  color: var(--red);
+}
+
+/* Panel version: light digits, mint seconds tile */
+.countdown--panel {
+  margin-top: 1.75rem;
+}
+
+.countdown--panel .countdown__tile {
+  flex: 1;
+  height: 76px;
+  background-color: rgba(255, 255, 255, 0.06);
+}
+
+.countdown--panel .countdown__value {
+  font-family: var(--font-wide);
+  font-size: 1.75rem;
+  font-weight: 400;
+}
+
+.countdown--panel .countdown__label {
+  font-size: 0.6rem;
+  letter-spacing: 0.15em;
+  color: var(--text-soft);
+}
+
+.countdown--panel .countdown__tile--accent {
+  border-color: var(--mint);
+  background-color: var(--mint);
+  color: var(--night-top);
+}
+
+.countdown--panel .countdown__tile--accent .countdown__value {
+  font-weight: 900;
+}
+
+.countdown--panel .countdown__tile--accent .countdown__label {
+  color: var(--night-top);
+}
+
+/* 3. HERO
+   ========================================================================== */
+/* The hero fits exactly in the screen: the poster's height follows the
+   screen height, and the text, countdown, pill and buttons scale down a
+   little on shorter screens (the "vh" values below). */
+.ttb-hero {
+  --hero-top: 120px; /* room for the navbar */
+  --hero-bottom: 4vh;
+
+  display: flex;
+  align-items: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: var(--hero-top) 0 var(--hero-bottom);
+}
+
+.ttb-hero__inner {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 5.5rem;
+  align-items: center;
+  width: 100%;
+  max-width: 1300px;
+  margin: 0 auto;
+  padding: 0 2rem 0 150px;
+  /* fades up once when the page loads */
+  animation: ttb-fade-up 1s cubic-bezier(0.2, 0.7, 0.2, 1) 0.15s both;
+}
+
+/* Poster, with an indigo glow behind it. As tall as the screen allows. */
+.ttb-hero__poster {
+  width: auto;
+  height: min(
+    757px,
+    calc(100svh - var(--hero-top) - var(--hero-bottom) - 2rem)
+  );
+  box-shadow:
+    0 30px 80px rgba(0, 0, 0, 0.45),
+    0 0 140px rgba(75, 93, 228, 0.38);
+}
+
+.ttb-hero__title {
+  font-family: var(--font-main);
+  font-size: min(4.6rem, 4.6vw, 7.5vh);
+  font-weight: 300;
+  line-height: 1.15;
+  letter-spacing: -0.04em;
+}
+
+.ttb-hero__title > span {
+  display: block;
+  white-space: nowrap; /* each line stays on one line */
+}
+
+.ttb-hero__title strong {
+  font-weight: 800;
+}
+
+.ttb-hero__tic {
+  font-size: 1.25em;
+  font-weight: 800;
+  letter-spacing: -0.07em;
+  color: var(--mint);
+}
+
+/* White pill with dates + venue */
+.ttb-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 2rem;
+  margin-top: min(2.2rem, 3.5vh);
+  padding: min(1.1rem, 1.6vh) 3rem min(1.1rem, 1.6vh) 2.5rem;
+  border-radius: var(--radius-pill);
+  background-color: #fffbfa;
+  color: var(--red);
+}
+
+.ttb-pill__dates {
+  display: flex;
+  flex-direction: column;
+  padding-right: 2rem;
+  border-right: 2px solid var(--red);
+}
+
+.ttb-pill__dates strong {
+  white-space: nowrap;
+  font-family: var(--font-main);
+  font-size: min(2.6rem, 4.6vh);
+  font-weight: 800;
+  line-height: 1;
+}
+
+.ttb-pill__dates span {
+  font-size: 1.15rem;
+}
+
+.ttb-pill__venue {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  font-family: var(--font-main);
+  font-size: min(1.6rem, 2.9vh);
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.ttb-pill__venue svg {
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+}
+
+.ttb-hero__buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.75rem;
+  margin-top: min(2.2rem, 3.5vh);
+}
+
+.ttb-hero__buttons .btn--large {
+  font-size: min(1.6rem, 2.9vh);
+}
+
+.ttb-hero__buttons .btn--outline {
+  font-family: var(--font-main);
+}
+
+@keyframes ttb-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+}
+
+/* 4. LAYOUT: BOOKING PANEL + CONTENT
+   The left column is kept free for the panel; the content sits on the right.
+   ========================================================================== */
+.ttb-body {
+  display: grid;
+  grid-template-columns: var(--panel-width) minmax(0, 1fr);
+}
+
+.ttb-content {
+  grid-column: 2;
+}
+
+/* 5. BOOKING PANEL
+   Desktop: a full-screen-height panel fixed to the left edge of the screen.
+   It waits off-screen to the left and slides in once the hero has scrolled
+   away, then slides out as soon as the end of the content comes into view
+   (js/tick-tick-boom.js adds/removes "is-in"). So its top and bottom edges
+   are never seen.
+   ========================================================================== */
+.ttb-panel {
+  border-right: 1px solid var(--line);
+  background:
+    /* dark shading on the right edge, so the panel feels raised off the page */
+    linear-gradient(
+      90deg,
+      transparent 70%,
+      rgba(4, 2, 12, var(--panel-edge-shadow)) 100%
+    ),
+    /* warm red hint in the top-left corner */
+    radial-gradient(
+        70% 35% at 0% 0%,
+        rgba(238, 17, 17, var(--panel-glow-red)) 0%,
+        transparent 70%
+      ),
+    /* indigo light rising from the bottom */
+    radial-gradient(
+        120% 55% at 30% 100%,
+        rgba(75, 93, 228, var(--panel-glow-indigo)) 0%,
+        transparent 70%
+      ),
+    /* base colour, top → bottom */
+    linear-gradient(180deg, var(--panel-top) 0%, var(--panel-bottom) 100%);
+}
+
+@media (min-width: 1001px) {
+  .ttb-panel {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 5; /* under the navbar */
+    width: var(--panel-width);
+    overflow-y: auto; /* on very short screens the panel itself can scroll */
+  }
+
+  .js .ttb-panel {
+    transform: translateX(-100%);
+    transition: transform 0.7s cubic-bezier(0.65, 0, 0.35, 1);
+  }
+
+  .js .ttb-panel.is-in {
+    transform: none;
+  }
+}
+
+.ttb-panel__inner {
+  padding: 7rem 2.9rem 3rem; /* top padding leaves room for the navbar */
+}
+
+.ttb-panel__top {
+  display: flex;
+  align-items: flex-end;
+  gap: 1.4rem;
+}
+
+.ttb-panel__poster {
+  width: 130px;
+  border-radius: 4px;
+}
+
+.ttb-panel__dates {
+  margin-top: 0.4rem;
+  font-family: var(--font-wide);
+  font-size: 2.1rem;
+  font-weight: 900;
+  line-height: 0.95;
+}
+
+.ttb-panel__venue {
+  margin-top: 1.75rem;
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  font-style: italic;
+}
+
+.ttb-panel__venue strong {
+  font-weight: 600;
+}
+
+.ttb-panel__address {
+  margin-top: 0.3rem;
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  color: var(--text-soft);
+}
+
+.ttb-prices {
+  display: flex;
+  gap: 2.75rem;
+  margin-top: 1.6rem;
+}
+
+.ttb-price strong {
+  display: block;
+  font-family: var(--font-wide);
+  font-size: 2.9rem;
+  font-weight: 400;
+  line-height: 1;
+}
+
+.ttb-price--full strong {
+  font-weight: 900;
+}
+
+.ttb-price span {
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  font-style: italic;
+  color: var(--text-soft);
+}
+
+.ttb-panel__cta {
+  margin-top: 1.75rem;
+  padding: 0.75em 1.6em;
+  font-family: var(--font-wide);
+  font-size: 0.95rem;
+}
+
+/* Practical info under the button, separated by small dots */
+.ttb-panel__info {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0;
+  margin: 2rem 0 0;
+  padding: 1.25rem 0 0;
+  border-top: 1px solid var(--line);
+  list-style: none;
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  color: var(--text-soft);
+}
+
+.ttb-panel__info li {
+  white-space: nowrap; /* keeps each item (and its dot) on one line */
+}
+
+.ttb-panel__info li:not(:last-child)::after {
+  content: "·";
+  margin: 0 0.5em;
+}
+
+/* 6. CONTENT: SPECTACLE, TEASER, QUOTE
+   ========================================================================== */
+.ttb-content {
+  max-width: 1180px; /* widest the content gets on very large screens */
+  padding: 6rem 4rem 4rem 3rem; /* top, right, bottom, left */
+}
+
+.ttb-section + .ttb-section {
+  margin-top: 6rem;
+}
+
+.ttb-lead {
+  margin-top: 2rem;
+  font-family: var(--font-serif);
+  font-size: clamp(1.75rem, 2.6vw, 2.35rem);
+  font-style: italic;
+  line-height: 1.25;
+}
+
+.ttb-text {
+  margin-top: 2.2rem;
+  font-family: var(--font-body);
+  font-size: 1.1rem;
+  line-height: 1.75;
+  color: var(--text-soft);
+}
+
+.ttb-text p + p {
+  margin-top: 2.2rem;
+}
+
+/* Teaser video placeholder */
+.ttb-teaser {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.1rem;
+  aspect-ratio: 800 / 440;
+  margin-top: 2.75rem;
+  border: 1px solid rgba(203, 243, 225, 0.25);
+  border-radius: 22px;
+  background: linear-gradient(
+    135deg,
+    #2b1747 0%,
+    #3b3fb5 60%,
+    var(--indigo) 100%
+  );
+}
+
+.ttb-teaser__play {
+  display: grid;
+  place-items: center;
+  width: 86px;
+  height: 86px;
+  border: 1.5px solid var(--mint);
+  border-radius: 50%;
+  background-color: rgba(14, 10, 28, 0.45);
+}
+
+.ttb-teaser__play svg {
+  width: 30px;
+  height: 30px;
+  margin-left: 4px;
+  fill: var(--mint);
+}
+
+.ttb-teaser__label {
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+/* Question with a line on the left */
+.ttb-quote {
+  margin: 2.5rem 0 0;
+  padding-left: 1.4rem;
+  border-left: 2px solid var(--text);
+}
+
+.ttb-quote__question {
+  font-family: var(--font-wide);
+  font-size: 1.3rem;
+  font-weight: 700;
+  line-height: 1.15;
+  text-transform: uppercase;
+}
+
+.ttb-quote__answer {
+  margin-top: 0.4rem;
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  font-style: italic;
+  color: var(--mint);
+}
+
+/* 7. DISTRIBUTION
+   ========================================================================== */
+.ttb-heading {
+  margin-top: 1.75rem;
+  font-family: var(--font-serif);
+  font-size: clamp(1.75rem, 2.6vw, 2.35rem);
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.cast {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 2.3rem;
+  align-items: center;
+  padding: 2.5rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.cast:first-of-type {
+  margin-top: 1rem;
+}
+
+.cast__photo {
+  width: 100%;
+  aspect-ratio: 260 / 320;
+  border-radius: 16px;
+  object-fit: cover;
+}
+
+/* Blue dashed stand-in until the photo is added */
+.cast__photo.is-placeholder {
+  display: grid;
+  place-items: center;
+  border: 1.5px dashed rgba(203, 243, 225, 0.6);
+  background-color: var(--indigo);
+  font-family: var(--font-main);
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--mint);
+}
+
+.cast__role {
+  font-family: var(--font-wide);
+  font-size: clamp(2.5rem, 4.5vw, 4rem);
+  font-weight: 900;
+  line-height: 1;
+  text-transform: uppercase;
+  color: var(--mint);
+}
+
+.cast__actor {
+  margin-top: 0.75rem;
+  font-family: var(--font-serif);
+  font-size: 1.75rem;
+  font-style: italic;
+  font-weight: 600;
+}
+
+.cast__bio {
+  margin-top: 0.6rem;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: var(--text-soft);
+}
+
+.cast__note {
+  margin-top: 0.75rem;
+  font-family: var(--font-serif);
+  font-size: 0.95rem;
+  font-style: italic;
+}
+
+/* 8. ÉQUIPE CRÉATIVE
+   ========================================================================== */
+.crew {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 2.5rem;
+  margin: 2rem 0 0;
+}
+
+.crew__item {
+  padding: 1.1rem 0 0.9rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.crew dt {
+  font-family: var(--font-body);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--mint);
+}
+
+.crew dd {
+  margin: 0.35rem 0 0;
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  font-style: italic;
+}
+
+.crew dd.is-todo {
+  color: var(--text-soft);
+  opacity: 0.6;
+}
+
+/* 9. DATES
+   ========================================================================== */
+.dates {
+  /* Date card colours */
+  --date-bg: var(--white);
+  --date-text: #1d1a5c; /* dark blue */
+  --date-text-soft: rgba(29, 26, 92, 0.65);
+  --date-accent: var(--red); /* the words "première" and "dernière" */
+
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.8rem;
+  margin-top: 2rem;
+}
+
+.date {
+  padding: 1rem 1.1rem;
+  border-radius: 14px;
+  background-color: var(--date-bg);
+  color: var(--date-text);
+}
+
+/* "première" and "dernière" in red */
+.date__tag {
+  color: var(--date-accent);
+}
+
+.date__day {
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  font-style: italic;
+}
+
+.date__number {
+  margin-top: 0.2rem;
+  font-family: var(--font-wide);
+  font-size: 2.6rem;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.date__times {
+  margin-top: 0.35rem;
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  color: var(--date-text-soft);
+}
+
+/* 10. COULISSES
+   ========================================================================== */
+.backstage {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.2rem;
+  margin-top: 2rem;
+}
+
+.backstage__item {
+  position: relative;
+  aspect-ratio: 254 / 200;
+  margin: 0;
+  overflow: hidden;
+  border-radius: 16px;
+}
+
+.backstage__item.is-placeholder {
+  border: 1.5px dashed rgba(203, 243, 225, 0.35);
+}
+
+.backstage__item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.backstage__item figcaption {
+  position: absolute;
+  bottom: 1.1rem;
+  left: 1.2rem;
+  font-family: var(--font-serif);
+  font-size: 1.2rem;
+  font-style: italic;
+  color: var(--text-soft);
+}
+
+/* 11. CLOSING BANNER — tilted indigo band
+   ========================================================================== */
+.ttb-banner {
+  padding: 4rem 0 7rem;
+}
+
+.ttb-banner__inner {
+  width: 110%; /* wider than the screen so the tilted ends never show */
+  margin-left: -5%;
+  padding: 4.5rem calc(5% + 6rem) 2.5rem;
+  background: linear-gradient(
+    90deg,
+    var(--indigo) 0%,
+    #3b3fb5 50%,
+    var(--violet) 100%
+  );
+  transform: rotate(-2.5deg);
+}
+
+/* First row: big title + button */
+.ttb-banner__main {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+.ttb-banner__title strong {
+  display: block;
+  font-family: var(--font-wide);
+  font-size: clamp(2.5rem, 5vw, 4.4rem);
+  font-weight: 900;
+  line-height: 1;
+  text-transform: uppercase;
+  color: var(--mint);
+}
+
+.ttb-banner__title span {
+  display: block;
+  margin-top: 0.3rem;
+  font-family: var(--font-serif);
+  font-size: clamp(1.8rem, 3.5vw, 3.1rem);
+  font-style: italic;
+  color: var(--mint);
+}
+
+.ttb-banner__cta {
+  flex-shrink: 0;
+  padding: 0.75em 1.6em;
+  font-family: var(--font-wide);
+  font-size: 0.95rem;
+}
+
+/* Second row: the show's credits, under a thin line */
+.ttb-banner__credits {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  margin-top: 2.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(203, 243, 225, 0.3);
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  line-height: 1.7;
+  color: rgba(232, 246, 239, 0.85);
+}
+
+.ttb-banner__venue {
+  flex-shrink: 0;
+  max-height: 56px;
+}
+
+.ttb-banner__venue.is-placeholder {
+  padding: 0.9rem 1.3rem;
+  border: 1.5px dashed rgba(255, 255, 255, 0.7);
+  border-radius: 10px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text);
+}
+
+/* 12. FOOTER — same as the other pages, on this page's darker background
+   (the page fades into it, see .ttb::after in section 1)
+   ========================================================================== */
+.site-footer--show {
+  background-color: var(--footer-bg);
+}
+
+/* 13. RESPONSIVE
+   ========================================================================== */
+
+/* Smaller laptops */
+@media (max-width: 1280px) {
+  .ttb-hero__inner {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr);
+    gap: 3.5rem;
+    padding-left: 3rem;
+  }
+
+  .countdown--hero {
+    gap: 0.8rem;
+  }
+
+  .countdown--hero .countdown__tile {
+    width: min(96px, 11vh);
+    height: min(90px, 10vh);
+  }
+
+  .page-ttb {
+    --panel-width: 400px;
+  }
+
+  .ttb-panel__inner {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+
+  .dates {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Tablet: the panel stops being sticky and sits above the content */
+@media (max-width: 1000px) {
+  .ttb-hero {
+    display: block;
+    min-height: 0;
+    padding-top: 140px;
+  }
+
+  .ttb-hero__inner {
+    grid-template-columns: 1fr;
+    max-width: 640px;
+    padding: 0 1.5rem;
+  }
+
+  .ttb-hero__poster {
+    width: 100%;
+    height: auto;
+    max-width: 380px;
+  }
+
+  .ttb-body {
+    grid-template-columns: 1fr;
+  }
+
+  .ttb-panel {
+    border-right: 0;
+  }
+
+  .ttb-panel__inner {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 3rem 1.5rem;
+  }
+
+  .ttb-content {
+    grid-column: auto;
+    margin: 0 auto;
+    padding: 4rem 1.5rem;
+  }
+
+  .ttb-banner__inner {
+    padding: 3.5rem calc(5% + 1.5rem) 2rem;
+  }
+
+  .ttb-banner__main,
+  .ttb-banner__credits {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* Mobile */
+@media (max-width: 640px) {
+  .ttb-hero__title {
+    font-size: 2.3rem;
+  }
+
+  .countdown--hero .countdown__tile {
+    width: auto;
+    flex: 1;
+    height: 78px;
+  }
+
+  .countdown--hero .countdown__value {
+    font-size: 2rem;
+  }
+
+  .countdown--hero .countdown__label {
+    font-size: 0.6rem;
+  }
+
+  .ttb-pill {
+    gap: 1.2rem;
+    padding: 0.9rem 1.5rem;
+  }
+
+  .ttb-pill__dates {
+    padding-right: 1.2rem;
+  }
+
+  .ttb-pill__dates strong {
+    font-size: 1.8rem;
+  }
+
+  .ttb-pill__venue {
+    font-size: 1.15rem;
+  }
+
+  .cast {
+    grid-template-columns: 1fr;
+  }
+
+  .cast__photo {
+    max-width: 260px;
+  }
+
+  .crew,
+  .backstage {
+    grid-template-columns: 1fr;
+  }
+
+  .ttb-prices {
+    gap: 1.75rem;
+  }
+
+  .ttb-price strong {
+    font-size: 2.3rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ttb-hero__inner {
+    animation: none;
+  }
+
+  .js .ttb-panel {
+    transition: none;
+  }
+}
+
+/* Phones: layout tuned for small screens */
+@media (max-width: 700px) {
+  .ttb-hero {
+    padding-top: 110px;
+  }
+
+  .ttb-hero__poster {
+    display: block;
+    max-width: 300px;
+    margin: 0 auto;
+  }
+
+  .ttb-hero__buttons .btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  /* Booking panel: a rounded card, without the second poster and
+     countdown (both already shown in the hero just above) */
+  .ttb-panel {
+    margin: 2rem 1.1rem 0;
+    overflow: hidden;
+    border-radius: 24px;
+  }
+
+  .ttb-panel__poster,
+  .ttb-panel .countdown {
+    display: none;
+  }
+
+  .ttb-panel__inner {
+    padding: 2rem 1.4rem;
+  }
+
+  .ttb-content {
+    padding: 3rem 1.25rem;
+  }
+
+  .ttb-text {
+    font-size: 1.05rem;
+  }
+
+  /* Cast: small photo beside the name instead of a huge one */
+  .cast {
+    grid-template-columns: 110px 1fr;
+    gap: 1.1rem;
+    align-items: start;
+    padding: 1.75rem 0;
+  }
+
+  .cast__photo {
+    max-width: none;
+    font-size: 0.6rem;
+  }
+
+  .cast__role {
+    font-size: 1.6rem;
+  }
+
+  .cast__bio {
+    grid-column: 1 / -1;
+  }
+
+  /* Coulisses: a row you swipe sideways */
+  .backstage {
+    display: flex;
+    gap: 1rem;
+    margin-right: -1.25rem;
+    margin-left: -1.25rem;
+    padding: 0.25rem 1.25rem 1rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-left: 1.25rem;
+    scrollbar-width: none;
+  }
+
+  .backstage::-webkit-scrollbar {
+    display: none;
+  }
+
+  .backstage > * {
+    flex: 0 0 78%;
+    scroll-snap-align: start;
+  }
+}

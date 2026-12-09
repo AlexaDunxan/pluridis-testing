@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sponsors — Pluridis</title>
+    <meta
+      name="description"
+      content="Merci aux sponsors et partenaires qui soutiennent Pluridis, et comment devenir partenaire."
+    />
+
+    <!-- Fonts (Google Fonts). See README for self-hosting, which is better for GDPR. -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=Roboto+Condensed:wght@300;400;500;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Tells the CSS that JavaScript is on, so the entrance animations can
+         hide their elements from the very first frame (no flash on load) -->
+    <script>
+      document.documentElement.classList.add("js");
+    </script>
+
+    <link rel="stylesheet" href="css/styles.css" />
+    <link rel="stylesheet" href="css/nav-overlay.css" />
+    <link rel="stylesheet" href="css/sponsors.css" />
+  </head>
+  <body class="page-sponsors">
+    <!-- =========================================================
+       HEADER / NAVIGATION (same as on every page)
+       ========================================================= -->
+    <header class="site-header">
+      <nav class="nav" aria-label="Navigation principale">
+        <div class="nav__left">
+          <button
+            class="nav__burger"
+            type="button"
+            aria-label="Ouvrir le menu"
+            aria-expanded="false"
+            aria-controls="nav-overlay"
+          >
+            <span></span><span></span><span></span>
+          </button>
+          <ul class="nav__links">
+            <li><a href="tick-tick-boom.html">Shows</a></li>
+            <li><a href="index.html#contact">Contact</a></li>
+            <li><a href="a-propos.html">À propos</a></li>
+          </ul>
+        </div>
+
+        <!-- Logo always goes back to the home page (keep href="index.html" on every page) -->
+        <a class="nav__logo" href="index.html">
+          <img src="images/logo.svg" alt="Pluridis — accueil" />
+        </a>
+
+        <a
+          class="btn btn--red nav__cta"
+          href="https://shop.utick.net/?pos=VOLTEREXTERNE&amp;module=ACTIVITYSERIEDETAILS&amp;s=094053F9-A3B0-7A21-5502-935686807B48"
+          target="_blank"
+          rel="noopener"
+          >Billetterie <span aria-hidden="true">→</span></a
+        >
+      </nav>
+    </header>
+
+    <main class="sponsors-page">
+      <!-- Faint logo shapes in the background of the top of the page -->
+      <img
+        class="sponsors-page__bg-logo"
+        src="images/logo-outline.svg"
+        alt=""
+      />
+
+      <!-- =========================================================
+           1. HERO
+           ========================================================= -->
+      <section class="sponsors-hero">
+        <div class="container">
+          <p class="eyebrow" data-reveal>Ils nous soutiennent</p>
+          <h1 class="sponsors-hero__title" data-reveal>
+            <strong>Merci à nos</strong> sponsors.
+          </h1>
+          <p class="sponsors-hero__intro" data-reveal>
+            <strong>Sans eux, pas de scène.</strong> Ces partenaires croient en
+            Pluridis et nous aident à créer des spectacles exigeants et
+            accessibles. Un immense merci à chacun d’entre eux.
+          </p>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           2. SPONSOR CARDS
+           One <article> per sponsor. To add one: copy a whole <article>
+           (with its comment), paste it where it should appear, and change the
+           logo, name, text and link. The grid fills itself in, 3 per row.
+           Logos: put the file in images/sponsors/. Red (#f40000) logos look best
+           on the white logo box.
+           ========================================================= -->
+      <section class="sponsors-list" aria-label="Nos sponsors">
+        <div class="container sponsors-list__grid">
+          <!-- SPOTT: real sponsor. Logo still to come: replace the <span> with <img src="images/sponsors/spott.svg" alt="SPOTT" /> -->
+          <article class="sponsor-card" data-reveal>
+            <div class="sponsor-card__logo">
+              <span class="sponsor-card__logo-text">SPOTT</span>
+            </div>
+            <h2 class="sponsor-card__name">SPOTT</h2>
+            <p class="sponsor-card__text">
+              Quelques lignes pour présenter ce partenaire et la façon dont il
+              soutient Pluridis. Texte à fournir par le client.
+            </p>
+            <!-- Replace # with the sponsor's website -->
+            <a
+              class="sponsor-card__link"
+              href="#"
+              target="_blank"
+              rel="noopener"
+              >Visiter le site <span aria-hidden="true">↗</span></a
+            >
+          </article>
+
+          <!-- La Ferme!: real sponsor -->
+          <article class="sponsor-card" data-reveal>
+            <div class="sponsor-card__logo">
+              <img src="images/sponsors/la-ferme.svg" alt="La Ferme!" />
+            </div>
+            <h2 class="sponsor-card__name">La Ferme!</h2>
+            <p class="sponsor-card__text">
+              Quelques lignes pour présenter ce partenaire et la façon dont il
+              soutient Pluridis. Texte à fournir par le client.
+            </p>
+            <!-- Replace # with the sponsor's website -->
+            <a
+              class="sponsor-card__link"
+              href="#"
+              target="_blank"
+              rel="noopener"
+              >Visiter le site <span aria-hidden="true">↗</span></a
+            >
+          </article>
+
+          <!-- ⚠ FILLER for the client preview, not a sponsor: remove before launch -->
+          <article class="sponsor-card" data-reveal>
+            <div class="sponsor-card__logo">
+              <img
+                src="images/sponsors/centre-culturel-bw.svg"
+                alt="Centre culturel du Brabant wallon"
+              />
+            </div>
+            <h2 class="sponsor-card__name">
+              Centre culturel du Brabant wallon
+            </h2>
+            <p class="sponsor-card__text">
+              Quelques lignes pour présenter ce partenaire et la façon dont il
+              soutient Pluridis. Texte à fournir par le client.
+            </p>
+            <!-- Replace # with the sponsor's website -->
+            <a
+              class="sponsor-card__link"
+              href="#"
+              target="_blank"
+              rel="noopener"
+              >Visiter le site <span aria-hidden="true">↗</span></a
+            >
+          </article>
+
+          <!-- ⚠ FILLER for the client preview, not a sponsor: remove before launch -->
+          <article class="sponsor-card" data-reveal>
+            <div class="sponsor-card__logo">
+              <span class="sponsor-card__logo-text"
+                >Centre culturel Montvelours</span
+              >
+            </div>
+            <h2 class="sponsor-card__name">Centre culturel Montvelours</h2>
+            <p class="sponsor-card__text">
+              Quelques lignes pour présenter ce partenaire et la façon dont il
+              soutient Pluridis. Texte à fournir par le client.
+            </p>
+            <!-- Replace # with the sponsor's website -->
+            <a
+              class="sponsor-card__link"
+              href="#"
+              target="_blank"
+              rel="noopener"
+              >Visiter le site <span aria-hidden="true">↗</span></a
+            >
+          </article>
+
+          <!-- ⚠ FILLER for the client preview, not a sponsor: remove before launch -->
+          <article class="sponsor-card" data-reveal>
+            <div class="sponsor-card__logo">
+              <span class="sponsor-card__logo-text"
+                >Maison des Arts Ferrand</span
+              >
+            </div>
+            <h2 class="sponsor-card__name">Maison des Arts Ferrand</h2>
+            <p class="sponsor-card__text">
+              Quelques lignes pour présenter ce partenaire et la façon dont il
+              soutient Pluridis. Texte à fournir par le client.
+            </p>
+            <!-- Replace # with the sponsor's website -->
+            <a
+              class="sponsor-card__link"
+              href="#"
+              target="_blank"
+              rel="noopener"
+              >Visiter le site <span aria-hidden="true">↗</span></a
+            >
+          </article>
+
+          <!-- ⚠ FILLER for the client preview, not a sponsor: remove before launch -->
+          <article class="sponsor-card" data-reveal>
+            <div class="sponsor-card__logo">
+              <span class="sponsor-card__logo-text"
+                >Théâtre de la Girouette</span
+              >
+            </div>
+            <h2 class="sponsor-card__name">Théâtre de la Girouette</h2>
+            <p class="sponsor-card__text">
+              Quelques lignes pour présenter ce partenaire et la façon dont il
+              soutient Pluridis. Texte à fournir par le client.
+            </p>
+            <!-- Replace # with the sponsor's website -->
+            <a
+              class="sponsor-card__link"
+              href="#"
+              target="_blank"
+              rel="noopener"
+              >Visiter le site <span aria-hidden="true">↗</span></a
+            >
+          </article>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           3. BECOME A PARTNER
+           ========================================================= -->
+      <section class="sponsors-cta">
+        <div class="container">
+          <h2 class="sponsors-cta__title" data-reveal>
+            <strong>Envie de nous</strong> soutenir&nbsp;?
+          </h2>
+          <p class="sponsors-cta__text" data-reveal>
+            Mécénat, partenariat, prêt de lieu ou de matériel : parlons-en.
+          </p>
+          <a
+            class="btn btn--red btn--large"
+            href="index.html#contact"
+            data-reveal
+            >Devenir partenaire <span aria-hidden="true">→</span></a
+          >
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <a class="site-footer__logo-link" href="index.html">
+          <img
+            class="site-footer__logo"
+            src="images/logo.svg"
+            alt="Pluridis — accueil"
+          />
+        </a>
+
+        <div class="site-footer__row">
+          <ul class="site-footer__links">
+            <li><a href="tick-tick-boom.html">tick, tick… BOOM!</a></li>
+            <li><a href="a-propos.html#histoire">Notre histoire</a></li>
+            <li><a href="index.html#contact">Contact</a></li>
+            <li>
+              <a
+                href="https://www.instagram.com/pluridis.asbl/"
+                target="_blank"
+                rel="noopener"
+                >Instagram</a
+              >
+            </li>
+            <li><a href="mentions-legales.html">Mentions légales</a></li>
+          </ul>
+          <p class="site-footer__credit">
+            Web design:
+            <a
+              href="https://sirine-hospied.vercel.app/"
+              target="_blank"
+              rel="noopener"
+              >Sirine Hospied</a
+            >
+          </p>
+        </div>
+
+        <p class="site-footer__legal">
+          <strong>Pluridis ASBL</strong> · Avenue Prince Charles de Lorraine 41,
+          1420 Braine-l’Alleud · N° d’entreprise 1039.261.166 · RPM Brabant
+          wallon · pluridisasbl@gmail.com · +32 478 05 12 09
+        </p>
+      </div>
+    </footer>
+
+    <!-- The burger menu: add these two files (CSS above, JS here) to every page -->
+    <script src="js/nav-overlay.js"></script>
+    <script src="js/main.js"></script>
+  </body>
+</html>

@@ -1,0 +1,142 @@
+/* ==========================================================================
+   PLURIDIS — Mentions légales page (mentions-legales.html)
+   Loaded after styles.css, which holds the colours, fonts, header and footer.
+
+   1. Page background
+   2. White block
+   3. Text inside the block
+   4. Responsive
+   ========================================================================== */
+
+/* 1. PAGE BACKGROUND (same red gradient and faint logo as the other pages)
+   ========================================================================== */
+.legal-page {
+  position: relative;
+  padding: 10rem 0 8rem;
+  background: linear-gradient(
+    to bottom,
+    var(--wine-dark) 0%,
+    var(--wine) 55%,
+    var(--wine-dark) 100%
+  );
+}
+
+.legal-page__bg-logo {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  width: max(95vw, 110vh);
+  max-width: none;
+  opacity: 0.08;
+  transform: translate(-50%, -50%) rotate(-12deg);
+  pointer-events: none;
+}
+
+/* 2. WHITE BLOCK
+   ========================================================================== */
+.legal {
+  position: relative; /* above the background logo */
+  max-width: 860px; /* comfortable reading width */
+  margin: 0 auto;
+  padding: 4rem 4.5rem;
+  border-radius: var(--radius-card);
+  background-color: var(--white);
+  color: var(--wine);
+}
+
+.legal__header {
+  margin-bottom: 3rem;
+  padding-bottom: 2rem;
+  border-bottom: 2px solid var(--red);
+}
+
+.legal__title {
+  margin: 0;
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 800;
+  line-height: 1;
+}
+
+.legal__updated {
+  margin: 1rem 0 0;
+  font-family: var(--font-condensed);
+  font-size: 0.95rem;
+  color: rgba(100, 7, 13, 0.65);
+}
+
+/* 3. TEXT INSIDE THE BLOCK
+   ========================================================================== */
+.legal__section + .legal__section {
+  margin-top: 2.5rem;
+}
+
+.legal h2 {
+  margin: 0 0 0.8rem;
+  font-size: 1.5rem;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.legal h3 {
+  margin: 1.4rem 0 0.4rem;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--red);
+}
+
+.legal p {
+  margin: 0 0 0.9rem;
+  font-family: var(--font-condensed);
+  font-size: 1.05rem;
+  line-height: 1.6;
+}
+
+.legal a {
+  color: var(--red);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.legal a:hover {
+  color: var(--wine);
+}
+
+/* 4. RESPONSIVE
+   ========================================================================== */
+@media (max-width: 640px) {
+  .legal-page {
+    padding-top: 7rem;
+  }
+
+  .legal {
+    padding: 2.5rem 1.5rem;
+  }
+}
+
+/* Phones: the white block uses more of the screen */
+@media (max-width: 700px) {
+  .legal-page {
+    padding: 6.5rem 0 4rem;
+  }
+
+  .legal-page .container {
+    padding: 0 0.75rem;
+  }
+
+  .legal {
+    padding: 2rem 1.25rem;
+    border-radius: 22px;
+  }
+
+  .legal__title {
+    font-size: 2.3rem;
+  }
+
+  .legal h2 {
+    font-size: 1.25rem;
+  }
+
+  .legal p {
+    font-size: 1rem;
+  }
+}

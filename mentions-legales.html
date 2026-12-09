@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mentions légales — Pluridis</title>
+    <meta
+      name="description"
+      content="Mentions légales et politique de confidentialité du site de Pluridis ASBL."
+    />
+
+    <!-- Fonts (Google Fonts). See README for self-hosting, which is better for GDPR. -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=Roboto+Condensed:wght@300;400;500;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Tells the CSS that JavaScript is on, so the entrance animations can
+         hide their elements from the very first frame (no flash on load) -->
+    <script>
+      document.documentElement.classList.add("js");
+    </script>
+
+    <link rel="stylesheet" href="css/styles.css" />
+    <link rel="stylesheet" href="css/nav-overlay.css" />
+    <link rel="stylesheet" href="css/mentions-legales.css" />
+  </head>
+  <body class="page-legal">
+    <!-- =========================================================
+       HEADER / NAVIGATION (same as on every page)
+       ========================================================= -->
+    <header class="site-header">
+      <nav class="nav" aria-label="Navigation principale">
+        <div class="nav__left">
+          <button
+            class="nav__burger"
+            type="button"
+            aria-label="Ouvrir le menu"
+            aria-expanded="false"
+            aria-controls="nav-overlay"
+          >
+            <span></span><span></span><span></span>
+          </button>
+          <ul class="nav__links">
+            <li><a href="tick-tick-boom.html">Shows</a></li>
+            <li><a href="index.html#contact">Contact</a></li>
+            <li><a href="a-propos.html">À propos</a></li>
+          </ul>
+        </div>
+
+        <!-- Logo always goes back to the home page (keep href="index.html" on every page) -->
+        <a class="nav__logo" href="index.html">
+          <img src="images/logo.svg" alt="Pluridis — accueil" />
+        </a>
+
+        <a
+          class="btn btn--red nav__cta"
+          href="https://shop.utick.net/?pos=VOLTEREXTERNE&amp;module=ACTIVITYSERIEDETAILS&amp;s=094053F9-A3B0-7A21-5502-935686807B48"
+          target="_blank"
+          rel="noopener"
+          >Billetterie <span aria-hidden="true">→</span></a
+        >
+      </nav>
+    </header>
+
+    <main class="legal-page">
+      <!-- Faint logo in the background (same as the other pages) -->
+      <img class="legal-page__bg-logo" src="images/logo-outline.svg" alt="" />
+
+      <div class="container">
+        <!-- =========================================================
+             The white block holding all the legal text.
+             ⚠ Draft written by the web designer, to be checked by the client
+             (ideally by someone with legal knowledge) before going live.
+             Parts to fill in are marked [à compléter : …] in the text.
+             ========================================================= -->
+        <article class="legal" data-reveal>
+          <header class="legal__header">
+            <h1 class="legal__title">Mentions légales</h1>
+            <p class="legal__updated">Dernière mise à jour : 7 décembre 2026</p>
+          </header>
+
+          <section class="legal__section">
+            <h2>1. Éditeur du site</h2>
+            <p>
+              Le site
+              <strong
+                >[à compléter : adresse du site, ex. www.pluridis.be]</strong
+              >
+              est édité par&nbsp;:
+            </p>
+            <p>
+              <strong>Pluridis ASBL</strong>, association sans but lucratif de
+              droit belge<br />
+              Siège : Avenue Prince Charles de Lorraine 41, 1420
+              Braine-l’Alleud, Belgique<br />
+              Numéro d’entreprise (BCE) : 1039.261.166<br />
+              RPM Brabant wallon<br />
+              E-mail :
+              <a href="mailto:pluridisasbl@gmail.com">pluridisasbl@gmail.com</a
+              ><br />
+              Téléphone : <a href="tel:+32478051209">+32 478 05 12 09</a>
+            </p>
+            <p>
+              Responsable de la publication : [à compléter : nom et fonction]
+            </p>
+          </section>
+
+          <section class="legal__section">
+            <h2>2. Hébergement</h2>
+            <p>
+              Le site est hébergé par [à compléter : nom, adresse et site web de
+              l’hébergeur].
+            </p>
+          </section>
+
+          <section class="legal__section">
+            <h2>3. Conception du site</h2>
+            <p>
+              Design et développement :
+              <a
+                href="https://sirine-hospied.vercel.app/"
+                target="_blank"
+                rel="noopener"
+                >Sirine Hospied</a
+              >.
+            </p>
+          </section>
+
+          <section class="legal__section">
+            <h2>4. Propriété intellectuelle</h2>
+            <p>
+              L’ensemble des contenus de ce site (textes, logo, illustrations,
+              photographies, vidéos, mise en page) est la propriété de Pluridis
+              ASBL ou de ses auteurs, sauf mention contraire. Toute
+              reproduction, représentation ou diffusion, totale ou partielle,
+              sans autorisation écrite préalable est interdite.
+            </p>
+            <p>
+              Les logos des partenaires et sponsors appartiennent à leurs
+              propriétaires respectifs et sont utilisés avec leur accord.
+            </p>
+            <p>
+              <em>tick, tick… BOOM!</em> est une œuvre de Jonathan Larson. Ce
+              spectacle est présenté en coopération avec Auteursbureau Almo, au
+              nom de Music Theatre International (www.mtishows.eu).
+            </p>
+          </section>
+
+          <!-- The form's "conditions d'utilisation" link points here (#donnees) -->
+          <section class="legal__section" id="donnees">
+            <h2>5. Protection des données personnelles</h2>
+            <p>
+              Pluridis ASBL respecte votre vie privée et traite vos données
+              conformément au Règlement général sur la protection des données
+              (RGPD) et à la législation belge.
+            </p>
+
+            <h3>Responsable du traitement</h3>
+            <p>Pluridis ASBL, aux coordonnées indiquées à l’article 1.</p>
+
+            <h3>Formulaire de contact</h3>
+            <p>
+              Lorsque vous nous écrivez via le formulaire de contact, nous
+              recueillons votre nom, votre adresse e-mail et votre message, avec
+              votre accord (case à cocher). Ces données servent uniquement à
+              répondre à votre demande. Elles nous sont transmises par e-mail
+              via le service Web3Forms et ne sont jamais vendues ni cédées à des
+              tiers. Elles sont conservées le temps nécessaire au traitement de
+              votre demande, et au maximum [à compléter : durée, ex. un an].
+            </p>
+
+            <h3>Billetterie</h3>
+            <p>
+              Les réservations se font sur la plateforme Utick, qui traite vos
+              données selon sa propre politique de confidentialité.
+            </p>
+
+            <h3>Vos droits</h3>
+            <p>
+              Vous pouvez à tout moment demander l’accès à vos données, leur
+              rectification ou leur effacement, vous opposer à leur traitement,
+              en demander la limitation ou la portabilité, et retirer votre
+              consentement. Il suffit de nous écrire à
+              <a href="mailto:pluridisasbl@gmail.com">pluridisasbl@gmail.com</a
+              >.
+            </p>
+            <p>
+              Si vous estimez que vos droits ne sont pas respectés, vous pouvez
+              introduire une plainte auprès de l’Autorité de protection des
+              données, Rue de la Presse 35, 1000 Bruxelles (<a
+                href="https://www.autoriteprotectiondonnees.be"
+                target="_blank"
+                rel="noopener"
+                >www.autoriteprotectiondonnees.be</a
+              >).
+            </p>
+          </section>
+
+          <!-- Update this section if a Meta Pixel or statistics tool is added
+               (a cookie banner will then be needed), or if the fonts are
+               self-hosted (then remove the Google Fonts sentence). -->
+          <section class="legal__section">
+            <h2>6. Cookies</h2>
+            <p>
+              Ce site n’utilise aucun cookie de mesure d’audience ni de
+              publicité. Les polices de caractères sont chargées depuis Google
+              Fonts, ce qui transmet votre adresse IP aux serveurs de Google.
+            </p>
+          </section>
+
+          <section class="legal__section">
+            <h2>7. Liens externes</h2>
+            <p>
+              Ce site contient des liens vers d’autres sites (billetterie,
+              réseaux sociaux, partenaires). Pluridis ASBL n’a aucun contrôle
+              sur leur contenu et décline toute responsabilité à leur égard.
+            </p>
+          </section>
+
+          <section class="legal__section">
+            <h2>8. Responsabilité</h2>
+            <p>
+              Pluridis ASBL veille à l’exactitude des informations publiées,
+              mais ne peut garantir qu’elles soient complètes ou à jour. Les
+              dates, horaires, distributions et tarifs des spectacles sont
+              donnés à titre indicatif et peuvent être modifiés.
+            </p>
+          </section>
+
+          <section class="legal__section">
+            <h2>9. Droit applicable</h2>
+            <p>
+              Les présentes mentions légales sont soumises au droit belge. En
+              cas de litige, les tribunaux de l’arrondissement judiciaire du
+              Brabant wallon sont seuls compétents.
+            </p>
+          </section>
+        </article>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <a class="site-footer__logo-link" href="index.html">
+          <img
+            class="site-footer__logo"
+            src="images/logo.svg"
+            alt="Pluridis — accueil"
+          />
+        </a>
+
+        <div class="site-footer__row">
+          <ul class="site-footer__links">
+            <li><a href="tick-tick-boom.html">tick, tick… BOOM!</a></li>
+            <li><a href="a-propos.html#histoire">Notre histoire</a></li>
+            <li><a href="index.html#contact">Contact</a></li>
+            <li>
+              <a
+                href="https://www.instagram.com/pluridis.asbl/"
+                target="_blank"
+                rel="noopener"
+                >Instagram</a
+              >
+            </li>
+            <li><a href="mentions-legales.html">Mentions légales</a></li>
+          </ul>
+          <p class="site-footer__credit">
+            Web design:
+            <a
+              href="https://sirine-hospied.vercel.app/"
+              target="_blank"
+              rel="noopener"
+              >Sirine Hospied</a
+            >
+          </p>
+        </div>
+
+        <p class="site-footer__legal">
+          <strong>Pluridis ASBL</strong> · Avenue Prince Charles de Lorraine 41,
+          1420 Braine-l’Alleud · N° d’entreprise 1039.261.166 · RPM Brabant
+          wallon · pluridisasbl@gmail.com · +32 478 05 12 09
+        </p>
+      </div>
+    </footer>
+
+    <script src="js/nav-overlay.js"></script>
+    <script src="js/main.js"></script>
+  </body>
+</html>

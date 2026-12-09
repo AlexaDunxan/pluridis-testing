@@ -1,0 +1,1247 @@
+/* ==========================================================================
+   PLURIDIS — À propos page
+   Uses the colours, fonts and buttons from styles.css (load it first).
+   --------------------------------------------------------------------------
+   Contents
+     1. Page background & shared bits (eyebrow, stars, pills, buttons)
+     2. Hero — Qui sommes-nous ?
+     3. Timeline + Notre histoire
+     4. Rencontrez l'équipe
+     5. Missions et valeurs (+ its entrance animation)
+     6. Nos créations
+     7. Responsive
+   ========================================================================== */
+
+/* 1. PAGE BACKGROUND & SHARED BITS
+   ========================================================================== */
+
+/* The Pluridis star (same shape as images/star.svg), used as a mask so it can
+   take any colour: the timeline stars and the star next to the selected name */
+:root {
+  --star-shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 51 45'%3E%3Cpath d='M21.3216 18.7394L15.7785 21.2369L5.0438 26.0713L1.79223 27.5426C0.313426 28.181 -0.360645 29.6392 0.191678 31.0764L0.218403 31.1421L0.254036 31.2051C0.770726 32.3139 1.9021 33.0049 3.22648 33.0049C3.43138 33.0049 3.62439 32.9838 3.81444 32.9523L3.90055 32.9418L3.97182 32.9182L4.11732 32.8866L4.18859 32.8761L4.27174 32.8551L7.31842 31.9933L16.8742 29.2872L12.7466 40.4272C12.1824 41.8775 13.0228 43.4618 14.6619 44.0056C15.0212 44.1344 15.4429 44.2079 15.8764 44.2079C17.091 44.2079 18.1867 43.601 18.742 42.621L25.9875 30.3328C26.0588 30.2041 26.2043 30.1069 26.3587 30.0649C26.3973 30.0543 26.4448 30.0543 26.4804 30.0543C26.5636 30.0543 26.7091 30.0754 26.8427 30.1621L31.8374 33.5146L32.559 34.0059L37.806 37.5318C38.4088 37.9259 39.071 38.1177 39.7688 38.1177C40.6241 38.1177 41.4436 37.8182 42.0672 37.2638C43.2342 36.1892 43.356 34.6443 42.382 33.483L34.1595 23.7382C34.0645 23.6226 34.0288 23.4728 34.0645 23.3362C34.1001 23.1864 34.2219 23.0472 34.3644 22.9841L48.3506 16.668C49.8562 16.0295 50.5302 14.5162 49.9393 13.0895C49.4345 11.9387 48.2556 11.2162 46.9193 11.2162C46.5689 11.2162 46.2215 11.2687 45.883 11.3633L33.2805 14.9208L35.858 7.98717L36.9894 4.94206L37.4111 3.80179C37.9872 2.32258 37.1587 0.756678 35.5195 0.212816C35.1246 0.0761934 34.7029 0 34.2813 0C33.0638 0 31.9799 0.60692 31.4157 1.57641L28.7075 6.17692L24.1702 13.8882L21.3216 18.7394ZM24.2509 13.7511L24.3617 13.8324L15.0868 7.0327L12.27 4.97581C11.0209 4.02812 9.24069 4.05932 7.9689 5.07818L7.91134 5.12593L7.86012 5.17995C6.9149 6.03954 6.647 7.23253 7.17252 8.30816C7.25386 8.47456 7.35223 8.62301 7.46033 8.76479L7.5054 8.83057L7.55825 8.87906L7.6487 8.98473L7.68786 9.03841L7.74266 9.0976L9.84572 11.23L18.5084 20.0075L26.4377 23.3131L24.2509 13.7511Z' fill='black'/%3E%3C/svg%3E");
+}
+
+.about {
+  position: relative;
+  overflow: hidden; /* older browsers */
+  overflow: clip; /* clips the big background shapes, and (unlike hidden)
+                     can never be scrolled sideways by the browser */
+  background: linear-gradient(
+    to bottom,
+    var(--wine-dark) 0%,
+    var(--wine-dark) 25%,
+    var(--wine) 65%,
+    var(--wine-dark) 100%
+  );
+}
+
+/* Faint logo in the background: fixed to the screen, so it stays put while
+   the page scrolls over it. Centred and sized to the screen (edges may be cut).
+   Bigger width = more zoomed in. */
+.about__bg-logo {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  width: max(95vw, 110vh); /* fills wide screens, and tall phone screens too */
+  max-width: none;
+  opacity: 0.08;
+  transform: translate(-50%, -50%) rotate(-12deg);
+  pointer-events: none;
+}
+
+.about section {
+  position: relative; /* above the background shapes */
+}
+
+/* Small label above titles ("Qui sommes-nous?", "Rencontrez l'équipe"…) */
+.eyebrow {
+  margin-bottom: 0.5rem;
+  font-family: var(--font-condensed);
+  font-size: 1.15rem;
+}
+
+/* Pluridis star (inline SVG), used in several places (colour set per use) */
+.star path {
+  fill: currentColor;
+}
+
+/* Rounded outline label ("Deux créations par saison", awards…) */
+.pill {
+  display: inline-block;
+  padding: 0.3em 1em;
+  border: 1px solid var(--white);
+  border-radius: var(--radius-pill);
+  font-family: var(--font-condensed);
+  font-size: 1.05rem;
+  line-height: 1.3;
+}
+
+.pill--small {
+  padding: 0.25em 0.7em;
+  font-size: 0.8rem;
+}
+
+.pill--highlight {
+  border-color: var(--red);
+  background-color: var(--red);
+}
+
+/* Outline button for white backgrounds ("Le spectacle" in the white card) */
+.btn--outline-dark {
+  border-color: var(--wine);
+  color: var(--wine);
+  font-family: var(--font-condensed);
+  font-weight: 400;
+}
+
+.btn--outline-dark:hover {
+  background-color: var(--wine);
+  color: var(--white);
+}
+
+/* 2. HERO — QUI SOMMES-NOUS ?
+   ========================================================================== */
+.about-hero {
+  padding: 220px 0 4rem;
+}
+
+.about-hero__inner {
+  position: relative;
+}
+
+.about-hero__text {
+  position: relative;
+  z-index: 1;
+  max-width: 640px;
+  /* Fades up once when the page loads */
+  animation: hero-fade-up 1s cubic-bezier(0.2, 0.7, 0.2, 1) 0.2s both;
+}
+
+.about-hero__title {
+  font-size: clamp(3rem, 5.5vw, 5rem);
+  line-height: 1.1;
+}
+
+.about-hero__title strong,
+.about-hero__title span {
+  display: block;
+  white-space: nowrap; /* each line stays on one line */
+}
+
+.about-hero__title strong {
+  font-weight: 800;
+}
+
+.about-hero__title span {
+  font-weight: 400;
+}
+
+.about-hero__intro {
+  margin-top: 1.5rem;
+  font-size: 1.35rem;
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+/* Big red logo shape, top right */
+.about-hero__logo {
+  position: absolute;
+  top: -110px;
+  right: -60px;
+  width: 560px;
+  max-width: none;
+  pointer-events: none;
+  animation: hero-fade-in 1.4s ease 0.4s both;
+}
+
+@keyframes hero-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+}
+
+@keyframes hero-fade-in {
+  from {
+    opacity: 0;
+    transform: scale(0.94) rotate(-4deg);
+  }
+}
+
+/* 3. TIMELINE + NOTRE HISTOIRE
+   ========================================================================== */
+.history {
+  padding: 3rem 0 8rem;
+}
+
+.history__inner {
+  display: grid;
+  grid-template-columns: 1fr 1.05fr;
+  gap: 4rem;
+  align-items: start;
+}
+
+/* Timeline: a thin vertical line with a star at each event */
+.timeline {
+  position: relative;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.timeline::before {
+  content: "";
+  position: absolute;
+  top: 12px;
+  bottom: 40px;
+  left: 13px;
+  width: 1px;
+  background-color: rgba(255, 255, 255, 0.5);
+}
+
+.timeline__event {
+  position: relative;
+  padding-left: 52px;
+  margin-bottom: 3.25rem;
+  transform-origin: left center;
+  transition: transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.timeline__event:last-child {
+  margin-bottom: 0;
+}
+
+/* Hover: the event grows slightly */
+.timeline__event:hover {
+  transform: scale(1.06);
+}
+
+/* The star on the line (drawn with CSS, so no extra HTML is needed) */
+.timeline__event::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 28px;
+  height: 28px;
+  background-color: var(--white);
+  /* star shape, see --star-shape at the top */
+  -webkit-mask: var(--star-shape) center / contain no-repeat;
+  mask: var(--star-shape) center / contain no-repeat;
+}
+
+.timeline__event.is-current::before {
+  background-color: var(--red);
+}
+
+.timeline__event.is-future::before {
+  background-color: rgba(255, 255, 255, 0.45);
+}
+
+.timeline__date {
+  font-size: 1.4rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.timeline__text {
+  font-family: var(--font-condensed);
+  font-size: 1.25rem;
+  line-height: 1.25;
+}
+
+/* Notre histoire */
+.history__title {
+  font-size: clamp(2.25rem, 3.5vw, 3rem);
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.history__text {
+  margin-top: 1rem;
+  font-size: 1.15rem;
+  line-height: 1.35;
+}
+
+/* White card with the poster */
+.production-card {
+  position: relative;
+  display: flex;
+  gap: 1.25rem;
+  margin-top: 3rem;
+  padding: 1.4rem;
+  border-radius: var(--radius-card);
+  background-color: var(--cream);
+  color: var(--wine-dark);
+}
+
+.production-card__poster {
+  flex-shrink: 0;
+  width: 112px;
+  aspect-ratio: 112 / 160;
+  border-radius: 6px;
+  object-fit: cover;
+}
+
+.production-card__body {
+  padding-right: 3rem; /* keeps the text and buttons clear of the star */
+}
+
+.production-card__label {
+  font-family: var(--font-condensed);
+  font-size: 1rem;
+  color: var(--red);
+}
+
+.production-card__text {
+  margin-top: 0.75rem;
+  font-size: 0.95rem;
+  line-height: 1.3;
+}
+
+.production-card__buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 0.9rem;
+}
+
+.production-card__star {
+  position: absolute;
+  right: 1.5rem;
+  bottom: 1.5rem;
+  width: 44px;
+  height: 44px;
+  color: var(--red);
+}
+
+/* 4. RENCONTREZ L'ÉQUIPE
+   ========================================================================== */
+.team {
+  padding: 2rem 0 8rem;
+}
+
+.team__inner {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 3rem;
+  align-items: start;
+}
+
+.team__names-wrap {
+  padding-top: 0.5rem;
+}
+
+.team__names {
+  margin-top: 1rem;
+}
+
+/* Previous / next arrows: only used on phones (see the end of this file) */
+.team__arrow {
+  display: none;
+}
+
+/* Each name is a button: hover, click or Tab to show that person's card */
+.team__name {
+  position: relative;
+  display: block;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: var(--font-main);
+  font-size: clamp(2.5rem, 4.5vw, 4rem);
+  font-weight: 400;
+  line-height: 1.32;
+  text-align: left;
+  color: rgba(255, 255, 255, 0.55); /* faded when not selected */
+  cursor: pointer;
+  transition: color 0.25s;
+}
+
+.team__name:hover,
+.team__name:focus-visible {
+  color: rgba(255, 255, 255, 0.85);
+  outline: none;
+}
+
+/* The selected person: bold, white, with a red star on the left */
+.team__name.is-active {
+  font-weight: 800;
+  color: var(--white);
+}
+
+.team__name::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: -1.1em;
+  width: 0.7em;
+  height: 0.7em;
+  background-color: var(--red);
+  -webkit-mask: var(--star-shape) center / contain no-repeat;
+  mask: var(--star-shape) center / contain no-repeat;
+  opacity: 0;
+  transform: translateY(-50%) scale(0.4) rotate(-90deg);
+  transition:
+    opacity 0.3s,
+    transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.team__name.is-active::before {
+  opacity: 1;
+  transform: translateY(-50%) scale(1) rotate(0deg);
+}
+
+/* Cards: only the active one is shown, and the card is exactly as tall as
+   its content (short bio = short card). Switching person is instant. */
+.member-card {
+  display: none;
+  padding: 1.75rem 2.75rem 1.5rem;
+  border-radius: var(--radius-card);
+  background-color: var(--cream);
+  color: var(--red);
+}
+
+.member-card.is-active {
+  display: block;
+}
+
+/* Photo with a rounded (arch) top.
+   The top is shaped like the red arch in images/arch.svg (a little flatter
+   than a half circle), so the red line sits exactly on the photo's edge. */
+.member-card__photo {
+  position: relative;
+  aspect-ratio: 310 / 330;
+  margin-top: 1rem;
+  border-radius: 50% 50% 6px 6px / 44.7% 44.7% 6px 6px;
+  background-color: var(--placeholder);
+}
+
+.member-card__photo img:not(.member-card__arch) {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: inherit;
+}
+
+/* Red decorative arch (images/arch.svg) on the top edge of the photo,
+   with its little loop sticking out on the right.
+   The arch part of the SVG is 312.8 units wide out of 391, so at 125% of the
+   photo's width the arch is exactly as wide as the photo; the small translate
+   lines its left and top edges up with the photo's. */
+.member-card__arch {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 125%; /* the loop goes past the photo (and the card) on the right */
+  max-width: none;
+  transform: translate(-0.6%, -1.07%);
+  pointer-events: none;
+}
+
+.member-card__role {
+  margin-top: 1.1rem;
+  font-family: var(--font-condensed);
+  font-size: 0.95rem;
+  line-height: 1.25;
+}
+
+.member-card__bio {
+  margin-top: 1rem;
+  color: var(--wine); /* dark red (role and links stay bright red) */
+  font-size: 0.95rem;
+  line-height: 1.3;
+  text-align: justify;
+}
+
+.member-card__links {
+  margin-top: 1.4rem;
+  font-family: var(--font-condensed);
+  font-size: 0.8rem;
+  color: var(--wine-dark);
+}
+
+.member-card__links a:hover {
+  color: var(--red);
+}
+
+/* 5. MISSIONS ET VALEURS
+   ========================================================================== */
+.missions {
+  padding: 3rem 0 8rem;
+}
+
+.missions__inner {
+  display: grid;
+  /* minmax(0, …) keeps the columns fixed even when the title runs over */
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 0.7fr);
+  grid-template-areas:
+    "left    values  ambitions"
+    "left    values  .";
+  gap: 2rem;
+}
+
+.missions__left {
+  grid-area: left;
+}
+
+.missions__title {
+  position: relative;
+  z-index: 1;
+  font-size: clamp(2.5rem, 4vw, 3.6rem);
+  font-weight: 400;
+  line-height: 1;
+  white-space: nowrap; /* runs over the values column, which starts lower */
+}
+
+.missions__title strong {
+  font-weight: 800;
+}
+
+.missions__text {
+  max-width: 360px;
+  margin-top: 3rem;
+  font-size: 1.05rem;
+  line-height: 1.3;
+}
+
+.missions__stars {
+  position: relative;
+  height: 130px;
+  margin: 2.5rem 0 2rem 6rem;
+}
+
+.missions__stars .star--white {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 46px;
+  height: 46px;
+  color: var(--white);
+}
+
+.missions__stars .star--red {
+  position: absolute;
+  top: 18px;
+  left: 50px;
+  width: 110px;
+  height: 110px;
+  color: var(--red);
+}
+
+.missions__box {
+  width: 180%; /* wider than its column, as on the mockup */
+  max-width: 735px;
+  padding: 1.25rem 1.5rem;
+  border-radius: 20px;
+  background-color: var(--white);
+  color: var(--wine-dark);
+  font-size: 1.05rem;
+  line-height: 1.3;
+}
+
+.missions__box strong {
+  color: var(--red);
+}
+
+/* The four values, big words with a small red number */
+.values {
+  grid-area: values;
+  margin: 8rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.value {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  line-height: 1.05;
+}
+
+.value__number {
+  flex-shrink: 0;
+  font-family: var(--font-condensed);
+  font-size: 1rem;
+  color: var(--red);
+}
+
+.value__word {
+  font-size: clamp(3rem, 5.4vw, 5.2rem);
+}
+
+.value--bold .value__word {
+  font-weight: 800;
+}
+
+.value--light .value__word {
+  font-weight: 300;
+}
+
+.value--red .value__word {
+  font-weight: 400;
+  color: var(--red);
+}
+
+.value--red .value__number {
+  color: var(--white);
+}
+
+/* "Transparence" and "Équité" sit further right, as on the mockup */
+.value--right {
+  justify-content: flex-end;
+  margin-right: -62%;
+}
+
+.value + .value {
+  margin-top: 0.6rem;
+}
+
+/* Nos ambitions ? */
+.ambitions {
+  grid-area: ambitions;
+  padding-top: 2.5rem;
+}
+
+.ambitions__title {
+  font-size: 1.6rem;
+  font-weight: 700;
+}
+
+.ambitions__list .pill {
+  white-space: nowrap;
+}
+
+.ambitions__list {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.65rem;
+  margin-top: 1.4rem;
+}
+
+/* --- Missions entrance animation ---------------------------------------
+   Elements start hidden (only when JavaScript is on). When the section
+   scrolls into view, js/a-propos.js adds "is-in" to .missions and each
+   element plays its animation after its own delay (--d).
+   ------------------------------------------------------------------------ */
+
+/* Fade up */
+.js .missions .anim-fade,
+.js .missions .anim-rise {
+  opacity: 0;
+  transform: translateY(30px);
+  transition:
+    opacity 0.8s ease var(--d, 0s),
+    transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) var(--d, 0s);
+}
+
+.js .missions .anim-rise {
+  transform: translateY(60px) scale(0.96);
+}
+
+/* Title lines rise from behind an invisible edge */
+.missions .anim-line {
+  display: block;
+  /* hides the text below the line (before it rises), but not left/right */
+  clip-path: inset(0 -100vw 0 -100vw);
+  padding-bottom: 0.06em; /* room for letters like g, p */
+}
+
+.missions .anim-line > * {
+  display: block;
+}
+
+.js .missions .anim-line > * {
+  transform: translateY(110%);
+  transition: transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) var(--d, 0s);
+}
+
+/* Stars spin and bounce in */
+.js .missions .anim-spin {
+  opacity: 0;
+  transform: scale(0) rotate(-200deg);
+  transition:
+    opacity 0.4s ease var(--d, 0s),
+    transform 1s cubic-bezier(0.34, 1.56, 0.64, 1) var(--d, 0s);
+}
+
+/* Pills pop in */
+.js .missions .anim-pop {
+  opacity: 0;
+  transform: scale(0.6) translateX(20px);
+  transition:
+    opacity 0.4s ease var(--d, 0s),
+    transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) var(--d, 0s);
+}
+
+/* Values: number fades in, word wipes in from the left while sliding */
+.js .missions .value__number {
+  opacity: 0;
+  transition: opacity 0.6s ease calc(var(--d, 0s) + 0.25s);
+}
+
+.js .missions .value__word {
+  clip-path: inset(0 100% 0 0);
+  transform: translateX(80px);
+  transition:
+    clip-path 1s cubic-bezier(0.65, 0, 0.35, 1) var(--d, 0s),
+    transform 1.1s cubic-bezier(0.2, 0.8, 0.2, 1) var(--d, 0s);
+}
+
+/* Final state, once the section is in view */
+.js .missions.is-in .anim-fade,
+.js .missions.is-in .anim-rise,
+.js .missions.is-in .anim-spin,
+.js .missions.is-in .anim-pop,
+.js .missions.is-in .value__number {
+  opacity: 1;
+  transform: none;
+}
+
+.js .missions.is-in .anim-line > * {
+  transform: none;
+}
+
+.js .missions.is-in .value__word {
+  clip-path: inset(0 -10% 0 0);
+  transform: none;
+}
+
+/* 6. NOS CRÉATIONS
+   ========================================================================== */
+.creations {
+  padding: 2rem 0 8rem;
+}
+
+.creations__header {
+  max-width: 900px;
+  margin: 0 auto 3rem;
+  text-align: center;
+}
+
+.creations__title {
+  font-size: clamp(2.25rem, 3.6vw, 3.1rem);
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+.creations__title strong {
+  font-weight: 800;
+}
+
+.creations__intro {
+  max-width: 560px;
+  margin: 1.5rem auto 0;
+  font-size: 1.15rem;
+  line-height: 1.3;
+}
+
+.creations__list {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.4rem;
+}
+
+.creation-card {
+  --photo-filter: rgba(
+    76,
+    5,
+    8,
+    0.7
+  ); /* red filter over the photo (#4C0508 at 70%) */
+  --hover-speed: 0.45s;
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 400px;
+  padding: 1.5rem 1.4rem;
+  overflow: hidden; /* keeps the photo inside the rounded corners */
+  isolation: isolate;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 20px;
+  background-color: #2c0103; /* shows while the photo loads */
+}
+
+/* The show photo, filling the whole card behind everything */
+.creation-card__photo {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.03);
+  transition: transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* The red filter over the photo */
+.creation-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-color: var(--photo-filter);
+  transition: opacity var(--hover-speed) ease;
+}
+
+/* The text sits on top and fades on hover */
+.creation-card > :not(.creation-card__photo, .creation-card__read) {
+  transition: opacity var(--hover-speed) ease;
+}
+
+/* Hover: the filter fades away, the photo gets clearer (and a touch closer),
+   the text goes almost transparent so the photo can be seen */
+.creation-card:hover::before {
+  opacity: 0;
+}
+
+.creation-card:hover .creation-card__photo {
+  transform: scale(1);
+}
+
+.creation-card:hover > :not(.creation-card__photo, .creation-card__read) {
+  opacity: 0.12;
+}
+
+/* "Lire les infos" button, bottom right: only shows while hovering the card.
+   Clicking it adds "is-reading" to the card (js/a-propos.js): the text comes
+   back to full opacity, the photo stays clear. Leaving the card resets it. */
+.creation-card__read {
+  align-self: flex-end;
+  margin-top: 0.9rem;
+  padding: 0.3em 0.9em;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background-color: var(--cream);
+  color: var(--wine);
+  font-family: var(--font-condensed);
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(6px);
+  transition:
+    opacity 0.3s ease,
+    transform 0.3s ease,
+    visibility 0s linear 0.3s,
+    background-color 0.2s,
+    color 0.2s;
+}
+
+.creation-card:hover .creation-card__read,
+.creation-card__read:focus-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition-delay: 0s;
+}
+
+.creation-card__read:hover {
+  background-color: var(--red);
+  color: var(--white);
+}
+
+.creation-card.is-reading:hover
+  > :not(.creation-card__photo, .creation-card__read) {
+  opacity: 1;
+}
+
+.creation-card__meta {
+  font-family: var(--font-condensed);
+  font-size: 0.85rem;
+}
+
+.creation-card__title {
+  margin-top: 1.3rem;
+  font-size: 2.3rem;
+  font-weight: 800;
+  line-height: 1.05;
+}
+
+.creation-card__title--long {
+  font-size: 1.4rem;
+}
+
+.creation-card__author {
+  margin-top: 0.3rem;
+  font-family: var(--font-condensed);
+  font-size: 1rem;
+}
+
+.creation-card__credits {
+  margin-top: 2rem;
+  font-family: var(--font-condensed);
+  font-size: 0.95rem;
+  font-weight: 300;
+  line-height: 1.3;
+  color: var(--text-muted);
+}
+
+.creation-card__awards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: auto; /* pushes the awards to the bottom of the card */
+  padding-top: 1.5rem;
+}
+
+/* 7. RESPONSIVE
+   ========================================================================== */
+
+/* Smaller laptops */
+@media (max-width: 1200px) {
+  .missions__inner {
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas:
+      "left   ambitions"
+      "values values";
+  }
+
+  .values {
+    margin-top: 2rem;
+  }
+
+  .value--right {
+    margin-right: 0;
+  }
+
+  .creations__list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Tablet */
+@media (max-width: 1000px) {
+  .about-hero {
+    padding-top: 160px;
+  }
+
+  .about-hero__logo {
+    top: auto;
+    bottom: -80px;
+    right: -120px;
+    width: 380px;
+    opacity: 0.6;
+  }
+
+  .history__inner,
+  .team__inner {
+    grid-template-columns: 1fr;
+  }
+
+  .team__names-wrap {
+    padding-left: 1.5rem; /* room for the red star */
+  }
+
+  .team__cards {
+    max-width: 420px;
+  }
+
+  .missions__inner {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "left"
+      "values"
+      "ambitions";
+  }
+
+  .value--right {
+    justify-content: flex-start;
+  }
+
+  .missions__title {
+    white-space: normal;
+  }
+
+  .missions__box {
+    width: auto;
+  }
+}
+
+/* Mobile */
+@media (max-width: 640px) {
+  .about-hero__intro {
+    font-size: 1.15rem;
+  }
+
+  .about-hero__logo {
+    width: 280px;
+    right: -100px;
+  }
+
+  .timeline__event {
+    margin-bottom: 2.25rem;
+  }
+
+  .production-card {
+    flex-direction: column;
+  }
+
+  .production-card__star {
+    right: 1.5rem;
+    bottom: auto;
+    top: 1.5rem;
+  }
+
+  .team__name {
+    font-size: 2.1rem;
+  }
+
+  .member-card {
+    padding: 1.5rem 1.5rem 1.25rem;
+  }
+
+  .missions__stars {
+    margin-left: 2rem;
+  }
+
+  .value__word {
+    font-size: 2.6rem;
+  }
+
+  .creations__list {
+    grid-template-columns: 1fr;
+  }
+
+  .creation-card {
+    min-height: 0;
+  }
+}
+
+/* People who've asked their device for less motion: show everything as is */
+@media (prefers-reduced-motion: reduce) {
+  .about-hero__text,
+  .about-hero__logo {
+    animation: none;
+  }
+
+  .timeline__event,
+  .team__name::before,
+  .creation-card *,
+  .creation-card::before,
+  .missions * {
+    transition: none !important;
+  }
+}
+
+/* Phones: layout tuned for small screens */
+@media (max-width: 700px) {
+  /* Less empty space between sections */
+  .history,
+  .team,
+  .missions,
+  .creations {
+    padding-top: 2rem;
+    padding-bottom: 4rem;
+  }
+
+  /* Hero: red logo symbol in the top right corner of the title */
+  .about-hero__title {
+    font-size: 2.6rem;
+  }
+
+  .about-hero__logo {
+    top: -22px; /* measured from the top of the hero text */
+    right: -22px;
+    bottom: auto;
+    width: 170px;
+    opacity: 1;
+  }
+
+  /* Production card: wide poster on top, text, buttons side by side */
+  .production-card {
+    flex-direction: column;
+    gap: 0;
+    padding: 1rem 1rem 1.4rem;
+    border-radius: 22px;
+  }
+
+  .production-card__poster {
+    width: 100%;
+    aspect-ratio: 2.1 / 1; /* horizontal crop of the poster */
+    border-radius: 4px;
+    object-position: center 30%;
+  }
+
+  .production-card__body {
+    padding: 1.1rem 0.4rem 0;
+  }
+
+  .production-card__label {
+    font-size: 1.05rem;
+  }
+
+  .production-card__text {
+    margin-top: 0.6rem;
+    font-size: 1.1rem;
+  }
+
+  .production-card__buttons {
+    flex-wrap: nowrap;
+    gap: 0.75rem;
+    margin-top: 1.1rem;
+  }
+
+  .production-card__star {
+    display: none;
+  }
+
+  /* Team: names as tabs to tap, the card right under, with the person's
+     name on it and arrows on the sides to go to the previous / next one */
+  .team__inner {
+    grid-template-columns: minmax(0, 1fr); /* keeps the tab row inside */
+    gap: 0.6rem; /* small gap between the pills and the card */
+  }
+
+  .team__names-wrap {
+    margin-bottom: 0;
+    padding-left: 0;
+  }
+
+  .team__names {
+    display: flex;
+    gap: 0.5rem;
+    margin-right: calc(-1 * var(--container-padding));
+    margin-left: calc(-1 * var(--container-padding));
+    padding: 0.25rem var(--container-padding) 0.5rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+    list-style: none;
+  }
+
+  .team__names::-webkit-scrollbar {
+    display: none;
+  }
+
+  .team__names li {
+    flex: 0 0 auto;
+  }
+
+  .team__name {
+    padding: 0.5em 1em;
+    border: 1.5px solid rgba(255, 255, 255, 0.45);
+    border-radius: var(--radius-pill);
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1;
+    white-space: nowrap;
+  }
+
+  .team__name.is-active {
+    border-color: var(--cream);
+    background-color: var(--cream);
+    color: var(--red);
+    font-weight: 800;
+  }
+
+  .team__name.is-active::before {
+    display: none; /* no red star in tab mode */
+  }
+
+  .team__cards {
+    position: relative;
+    max-width: none;
+  }
+
+  /* The person's name, shown on the card (hidden on desktop,
+     where the big list of names does that job) */
+  .member-card h3.visually-hidden {
+    position: static;
+    width: auto;
+    height: auto;
+    margin-top: 1.1rem;
+    overflow: visible;
+    clip: auto;
+    white-space: normal;
+    font-size: 1.8rem;
+    font-weight: 800;
+    line-height: 1.05;
+    color: var(--wine);
+  }
+
+  .member-card__role {
+    margin-top: 0.4rem;
+  }
+
+  .member-card__photo {
+    max-width: 230px;
+    margin: 0 auto;
+  }
+
+  .member-card__bio {
+    text-align: left;
+    hyphens: none;
+  }
+
+  /* Round arrows on the left and right edges, level with the photo */
+  .team__arrow {
+    position: absolute;
+    top: 150px;
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    border-radius: 50%;
+    background-color: var(--red);
+    color: var(--white);
+    font-size: 1.3rem;
+    line-height: 1;
+    cursor: pointer;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+  }
+
+  .team__arrow--prev {
+    left: -10px;
+  }
+
+  .team__arrow--next {
+    right: -10px;
+  }
+
+  .team__arrow:active {
+    background-color: var(--wine);
+  }
+
+  /* Missions: the two stars sit to the right of the title */
+  .missions__left {
+    position: relative;
+  }
+
+  .missions__stars {
+    position: absolute;
+    top: 4.4rem; /* level with the short "scène," line */
+    right: 0;
+    width: 110px;
+    height: 95px;
+    margin: 0;
+  }
+
+  .missions__stars .star--white {
+    width: 32px;
+    height: 32px;
+  }
+
+  .missions__stars .star--red {
+    top: 14px;
+    left: 34px;
+    width: 76px;
+    height: 76px;
+  }
+
+  .missions__text {
+    margin-top: 2rem;
+  }
+
+  .missions__box {
+    margin-top: 2rem;
+  }
+
+  .value__word {
+    font-size: 2.3rem;
+  }
+}

@@ -1,0 +1,335 @@
+/* ==========================================================================
+   PLURIDIS — Navigation overlay (menu opened by the burger)
+   Uses the colours and fonts defined in styles.css (:root).
+   The HTML is in js/nav-overlay.js.
+   --------------------------------------------------------------------------
+   Contents
+     1. Overlay & sliding-door animation
+     2. Left half: links, letter bounce, socials
+     3. Right half: team, photo, faint logo in the background
+     4. Responsive
+   ========================================================================== */
+
+/* 1. OVERLAY & SLIDING-DOOR ANIMATION
+   Closed: each half is pushed off-screen (left half to the left,
+   right half to the right). Open (.is-open): both slide to the middle.
+   ========================================================================== */
+.nav-overlay {
+  --door-speed: 0.7s; /* duration of the slide, change to taste */
+  --door-easing: cubic-bezier(0.77, 0, 0.18, 1);
+
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  grid-template-columns: 46.5% 53.5%; /* left | right, as on the mockup */
+  visibility: hidden;
+  /* wait for the doors to slide out before hiding everything */
+  transition: visibility 0s linear var(--door-speed);
+}
+
+.nav-overlay.is-open {
+  visibility: visible;
+  transition-delay: 0s;
+}
+
+.nav-overlay__panel {
+  position: relative;
+  height: 100vh;
+  height: 100dvh; /* better on phones (ignores the browser bar) */
+  transition: transform var(--door-speed) var(--door-easing);
+}
+
+.nav-overlay__panel--left {
+  transform: translateX(-100%);
+}
+.nav-overlay__panel--right {
+  transform: translateX(100%);
+}
+
+.nav-overlay.is-open .nav-overlay__panel {
+  transform: translateX(0);
+}
+
+/* 2. LEFT HALF
+   ========================================================================== */
+.nav-overlay__panel--left {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 3.5rem 2.5rem 2rem 3.5rem;
+  background-color: var(--wine-dark);
+}
+
+/* Close button (X), top right of the left half */
+.nav-overlay__close {
+  position: absolute;
+  top: 1.25rem;
+  right: 1.25rem;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.nav-overlay__close svg {
+  width: 100%;
+  height: 100%;
+}
+
+.nav-overlay__close path {
+  fill: none;
+  stroke: var(--white);
+  stroke-width: 7;
+  stroke-linecap: round;
+  transition: stroke 0.2s;
+}
+
+.nav-overlay__close:hover path {
+  stroke: var(--red);
+}
+
+/* Big links */
+.nav-overlay__links a {
+  display: inline-block;
+  font-size: min(
+    7.3vw,
+    13vh
+  ); /* scales with both width and height of the screen */
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+/* Letter bounce: plays once each time the mouse enters a link */
+.nav-overlay__links .letter {
+  display: inline-block;
+}
+
+.nav-overlay__links a:hover .letter,
+.nav-overlay__links a:focus-visible .letter {
+  animation: letter-bounce 0.45s cubic-bezier(0.33, 0, 0.2, 1) both;
+  animation-delay: calc(var(--i) * 25ms); /* letters lift one after the other */
+}
+
+/* A single, small lift and settle (no rebound).
+   For more or less movement, change -0.08em. */
+@keyframes letter-bounce {
+  0% {
+    transform: translateY(0);
+  }
+  40% {
+    transform: translateY(-0.08em);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+/* Socials & legal, at the bottom */
+.nav-overlay__socials li + li {
+  margin-top: 0.35rem;
+}
+
+.nav-overlay__socials a,
+.nav-overlay__legal {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-condensed);
+  font-size: 1.15rem;
+  transition: color 0.2s;
+}
+
+.nav-overlay__socials svg {
+  width: 18px;
+  height: 18px;
+  fill: currentColor;
+}
+
+/* Instagram & email icons are drawn as outlines */
+.nav-overlay__socials svg.is-outline {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+}
+
+/* Socials on the left, Mentions légales on the right, aligned at the bottom */
+.nav-overlay__bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1rem 2rem;
+}
+
+.nav-overlay__socials a:hover,
+.nav-overlay__legal:hover {
+  color: var(--red);
+}
+
+/* 3. RIGHT HALF
+   ========================================================================== */
+.nav-overlay__panel--right {
+  overflow: hidden; /* clips the background logo to this half only */
+  background-color: var(--wine);
+}
+
+/* Faint logo outline in the background (images/logo-outline.svg).
+   Position and size are set to match the mockup; tweak top/left/width to move it. */
+.nav-overlay__deco {
+  position: absolute;
+  top: 1.5%;
+  left: -6%; /* starts slightly past the left edge, gets clipped there */
+  width: 113%;
+  max-width: none;
+  opacity: 0.15; /* lower = fainter */
+  pointer-events: none;
+}
+
+/* "✱ LA TEAM ✱" + text */
+.nav-overlay__team {
+  position: relative; /* above the background logo */
+  padding: 4.5rem 2rem 0;
+}
+
+.nav-overlay__title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.1em;
+  font-size: min(6.8vw, 12vh);
+  font-weight: 800;
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.nav-overlay__star {
+  width: 0.6em;
+  height: 0.6em;
+  flex-shrink: 0;
+}
+
+.nav-overlay__star path {
+  fill: none;
+  stroke: var(--white);
+  stroke-width: 9;
+  stroke-linecap: round;
+}
+
+.nav-overlay__text {
+  max-width: 400px;
+  margin: 1.5rem 0 0 28%;
+  font-family: var(--font-condensed);
+  font-size: 1.3rem;
+  line-height: 1.2;
+}
+
+.nav-overlay__name {
+  margin-top: 0.4rem;
+  font-family: var(--font-main);
+  font-size: 2.3rem;
+}
+
+.nav-overlay__btn {
+  margin-top: 0.75rem;
+  background-color: var(--cream);
+  color: var(--red);
+  font-family: var(--font-condensed);
+  font-size: 1.5rem;
+}
+
+.nav-overlay__btn:hover {
+  background-color: var(--red);
+  color: var(--white);
+}
+
+/* Team photo: always touches the left and right edges of this half */
+.nav-overlay__photo {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: auto;
+  max-height: 58%; /* on short screens, keeps room for the text… */
+  object-fit: cover; /* …by trimming the bottom instead of shrinking */
+  object-position: top;
+}
+
+/* Small white logo over the photo */
+.nav-overlay__logo {
+  position: absolute;
+  left: 50%;
+  bottom: 1rem;
+  width: 135px;
+  transform: translateX(-50%);
+}
+
+.nav-overlay__logo img {
+  width: 100%;
+  filter: brightness(0) invert(1); /* black logo file → white */
+}
+
+/* 4. RESPONSIVE
+   On tablets & phones the two halves stack: links on top, team below.
+   Both still slide in from their own side.
+   ========================================================================== */
+@media (max-width: 900px) {
+  .nav-overlay {
+    display: block; /* the two halves simply stack */
+    overflow-y: auto;
+  }
+
+  .nav-overlay__panel {
+    height: auto;
+  }
+
+  .nav-overlay__panel--left {
+    min-height: 100vh;
+    min-height: 100dvh;
+    padding: 5rem 1.5rem 2rem;
+  }
+
+  .nav-overlay__links a {
+    font-size: clamp(2.75rem, 13vw, 5rem);
+  }
+
+  .nav-overlay__panel--right {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .nav-overlay__title {
+    font-size: 13vw;
+  }
+
+  .nav-overlay__text {
+    margin-left: 0;
+  }
+
+  .nav-overlay__photo {
+    position: relative; /* sits under the text instead of on top of it */
+    margin-top: 2.5rem;
+    max-height: none;
+  }
+
+  .nav-overlay__logo {
+    width: 100px;
+  }
+}
+
+/* People who've asked their device for less motion: no slide, no bounce */
+@media (prefers-reduced-motion: reduce) {
+  .nav-overlay,
+  .nav-overlay__panel {
+    transition-duration: 0s;
+  }
+
+  .nav-overlay__links a:hover .letter {
+    animation: none;
+  }
+}

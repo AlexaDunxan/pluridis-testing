@@ -1,0 +1,532 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>tick, tick… BOOM! — Pluridis</title>
+    <meta
+      name="description"
+      content="tick, tick… BOOM!, la comédie musicale de Jonathan Larson, du 12 au 20 février 2027 à la Comédie Claude Volter. Une production Pluridis."
+    />
+
+    <!-- Fonts (Google Fonts). This page also uses Unbounded, Fraunces and Archivo. -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=Roboto+Condensed:wght@300;400;500;700&family=Unbounded:wght@400;700;900&family=Fraunces:ital,opsz,wght@1,9..144,400;1,9..144,600&family=Archivo:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Tells the CSS that JavaScript is on, so the entrance animations can
+         hide their elements from the very first frame (no flash on load) -->
+    <script>
+      document.documentElement.classList.add("js");
+    </script>
+
+    <link rel="stylesheet" href="css/styles.css" />
+    <link rel="stylesheet" href="css/nav-overlay.css" />
+    <link rel="stylesheet" href="css/tick-tick-boom.css" />
+  </head>
+  <!-- "bg-light" = lighter background (iteration). Remove it for the darker version. -->
+  <body class="page-ttb bg-light">
+    <!-- =========================================================
+       HEADER / NAVIGATION (same as on every page)
+       ========================================================= -->
+    <header class="site-header">
+      <nav class="nav" aria-label="Navigation principale">
+        <div class="nav__left">
+          <button
+            class="nav__burger"
+            type="button"
+            aria-label="Ouvrir le menu"
+            aria-expanded="false"
+            aria-controls="nav-overlay"
+          >
+            <span></span><span></span><span></span>
+          </button>
+          <ul class="nav__links">
+            <!-- aria-current="page" marks the page we're on (shown with the red background) -->
+            <li><a href="tick-tick-boom.html" aria-current="page">Shows</a></li>
+            <li><a href="index.html#contact">Contact</a></li>
+            <li><a href="a-propos.html">À propos</a></li>
+          </ul>
+        </div>
+
+        <!-- Logo always goes back to the home page (keep href="index.html" on every page) -->
+        <a class="nav__logo" href="index.html">
+          <img src="images/logo.svg" alt="Pluridis — accueil" />
+        </a>
+
+        <a
+          class="btn btn--red nav__cta"
+          href="https://shop.utick.net/?pos=VOLTEREXTERNE&amp;module=ACTIVITYSERIEDETAILS&amp;s=094053F9-A3B0-7A21-5502-935686807B48"
+          target="_blank"
+          rel="noopener"
+          >Billetterie <span aria-hidden="true">→</span></a
+        >
+      </nav>
+    </header>
+
+    <main class="ttb">
+      <!-- Faint Pluridis logo in the background, fixed to the screen (like on À propos) -->
+      <img class="ttb__bg-logo" src="images/logo-outline.svg" alt="" />
+
+      <!-- =========================================================
+           1. HERO
+           ========================================================= -->
+      <section class="ttb-hero">
+        <div class="ttb-hero__inner">
+          <img
+            class="ttb-hero__poster"
+            src="images/affiche-tick-tick-boom.jpg"
+            alt="Affiche de tick, tick… BOOM!, la comédie musicale, du 12 au 20 février à la Comédie Royale Claude Volter"
+          />
+
+          <div class="ttb-hero__content">
+            <h1 class="ttb-hero__title">
+              <span>New York, 1990.</span>
+              <span>Jon va avoir <strong>30 ans.</strong></span>
+              <span class="ttb-hero__tic">tic, tic, tic…</span>
+            </h1>
+
+            <!-- Live countdown to the première (js/tick-tick-boom.js) -->
+            <div class="countdown countdown--hero" data-countdown>
+              <p class="countdown__tile">
+                <span class="countdown__value" data-unit="days">--</span>
+                <span class="countdown__label">jours</span>
+              </p>
+              <p class="countdown__tile">
+                <span class="countdown__value" data-unit="hours">--</span>
+                <span class="countdown__label">heures</span>
+              </p>
+              <p class="countdown__tile">
+                <span class="countdown__value" data-unit="minutes">--</span>
+                <span class="countdown__label">minutes</span>
+              </p>
+              <p class="countdown__tile countdown__tile--accent">
+                <span class="countdown__value" data-unit="seconds">--</span>
+                <span class="countdown__label">secondes</span>
+              </p>
+            </div>
+
+            <!-- Dates + venue -->
+            <p class="ttb-pill">
+              <span class="ttb-pill__dates">
+                <strong>12 → 20</strong>
+                <span>février 2027</span>
+              </span>
+              <span class="ttb-pill__venue">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z" />
+                  <circle cx="12" cy="10" r="2.5" />
+                </svg>
+                Comédie<br />Claude Volter
+              </span>
+            </p>
+
+            <div class="ttb-hero__buttons">
+              <a
+                class="btn btn--red btn--large"
+                href="https://shop.utick.net/?pos=VOLTEREXTERNE&amp;module=ACTIVITYSERIEDETAILS&amp;s=094053F9-A3B0-7A21-5502-935686807B48"
+                target="_blank"
+                rel="noopener"
+                >Réservez vos places <span aria-hidden="true">→</span></a
+              >
+              <a class="btn btn--outline btn--large" href="#spectacle"
+                >En savoir plus <span aria-hidden="true">↓</span></a
+              >
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           2. BODY: sticky booking panel (left) + content (right)
+           ========================================================= -->
+      <div class="ttb-body">
+        <!-- Booking panel: stays in view while the right side scrolls -->
+        <aside class="ttb-panel" id="reserver" aria-label="Réservations">
+          <div class="ttb-panel__inner">
+            <div class="ttb-panel__top">
+              <img
+                class="ttb-panel__poster"
+                src="images/affiche-tick-tick-boom.jpg"
+                alt=""
+              />
+              <div>
+                <p class="ttb-label">Réservations</p>
+                <p class="ttb-panel__dates">12 &gt; 20<br />FÉV. 2027</p>
+              </div>
+            </div>
+
+            <!-- ⚠ Venue name to confirm: "Comédie Claude Volter" or "Comédie Royale Claude Volter" (poster) -->
+            <p class="ttb-panel__venue">
+              à la <strong>Comédie Claude Volter</strong>
+            </p>
+            <p class="ttb-panel__address">
+              Av. des Frères Legrain 98, 1150 Woluwe-Saint-Pierre
+            </p>
+
+            <div class="countdown countdown--panel" data-countdown>
+              <p class="countdown__tile">
+                <span class="countdown__value" data-unit="days">--</span>
+                <span class="countdown__label">jours</span>
+              </p>
+              <p class="countdown__tile">
+                <span class="countdown__value" data-unit="hours">--</span>
+                <span class="countdown__label">heures</span>
+              </p>
+              <p class="countdown__tile">
+                <span class="countdown__value" data-unit="minutes">--</span>
+                <span class="countdown__label">minutes</span>
+              </p>
+              <p class="countdown__tile countdown__tile--accent">
+                <span class="countdown__value" data-unit="seconds">--</span>
+                <span class="countdown__label">secondes</span>
+              </p>
+            </div>
+
+            <div class="ttb-prices">
+              <p class="ttb-price ttb-price--full">
+                <strong>39 €</strong>
+                <span>plein tarif</span>
+              </p>
+              <p class="ttb-price">
+                <strong>29 €</strong>
+                <span>étudiant</span>
+              </p>
+            </div>
+
+            <a
+              class="btn btn--red ttb-panel__cta"
+              href="https://shop.utick.net/?pos=VOLTEREXTERNE&amp;module=ACTIVITYSERIEDETAILS&amp;s=094053F9-A3B0-7A21-5502-935686807B48"
+              target="_blank"
+              rel="noopener"
+              >Réserver vos places <span aria-hidden="true">↗</span></a
+            >
+
+            <!-- Practical info: one item per <li> -->
+            <ul class="ttb-panel__info">
+              <li>1 h 30 sans entracte</li>
+              <li>en français</li>
+              <li>dès 7 ans</li>
+              <li>165 places</li>
+              <li>photos et vidéos interdites</li>
+            </ul>
+          </div>
+        </aside>
+
+        <!-- Content (scrolls normally) -->
+        <div class="ttb-content">
+          <!-- Le spectacle -->
+          <section class="ttb-section" id="spectacle">
+            <p class="ttb-label" data-reveal>Le spectacle</p>
+            <p class="ttb-lead" data-reveal>
+              New York, 1990. À quelques jours de ses 30 ans, Jon, compositeur
+              fauché, se demande s'il est encore temps de réaliser son rêve :
+              écrire la comédie musicale qui changera tout.
+            </p>
+            <div class="ttb-text" data-reveal>
+              <p>
+                Janvier 1990, SoHo. Jon sert des brunchs au Moondance Diner et,
+                la nuit, il compose. Depuis des années, il écrit Superbia, la
+                comédie musicale futuriste qui doit le révéler. Mais il va avoir
+                30 ans, et dans sa tête un compte à rebours s'est enclenché :
+                tic, tic, tic…
+              </p>
+              <p>
+                Michael, son ami d'enfance, a troqué la scène contre une
+                carrière dans le marketing et un appartement avec portier.
+                Susan, la femme qu'il aime, rêve de quitter New York. Trois
+                interprètes, un orchestre live et des chansons pleines d'énergie
+                rock, dans une nouvelle traduction française signée Laurence
+                Bastin.
+              </p>
+            </div>
+
+            <!-- Teaser: replace this block with the video embed when it's ready
+                 (e.g. a YouTube/Vimeo <iframe> with the same class) -->
+            <div class="ttb-teaser" data-reveal>
+              <span class="ttb-teaser__play" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" /></svg>
+              </span>
+              <p class="ttb-teaser__label">Teaser · 3 min · en français</p>
+            </div>
+
+            <blockquote class="ttb-quote" data-reveal>
+              <p class="ttb-quote__question">
+                Faut-il renoncer à son art pour une vie plus sûre ?
+              </p>
+              <p class="ttb-quote__answer">
+                Combien de temps peut-on encore y croire ?
+              </p>
+            </blockquote>
+          </section>
+
+          <!-- La distribution -->
+          <section class="ttb-section" id="distribution">
+            <p class="ttb-label" data-reveal>La distribution</p>
+            <h2 class="ttb-heading" data-reveal>
+              Trois voix, une quinzaine de personnages.
+            </h2>
+
+            <!-- One block per actor. Photo: replace the placeholder <div> with
+                 <img class="cast__photo" src="images/cast/loic.jpg" alt="Loïc Suberville"> -->
+            <article class="cast" data-reveal>
+              <div class="cast__photo is-placeholder">Photo Loïc</div>
+              <div class="cast__info">
+                <h3 class="cast__role">Jon</h3>
+                <p class="cast__actor">Loïc Suberville</p>
+                <p class="cast__bio">
+                  Formé aux États-Unis et au Cours Florent. Charlie dans Kinky
+                  Boots, Oz dans Come From Away (Bruxellons!).
+                </p>
+                <p class="cast__note">Le rôle principal</p>
+              </div>
+            </article>
+
+            <article class="cast" data-reveal>
+              <div class="cast__photo is-placeholder">Photo Lucie</div>
+              <div class="cast__info">
+                <h3 class="cast__role">Susan</h3>
+                <p class="cast__actor">Lucie Hoellinger</p>
+                <p class="cast__bio">
+                  Diplômée en théâtre musical du Conservatoire royal de
+                  Bruxelles. Nicola dans Kinky Boots, Shelley dans Hairspray.
+                </p>
+                <p class="cast__note">
+                  Joue aussi Karessa, Rosa, la mère, Judy Wright, la secrétaire
+                  et une serveuse
+                </p>
+              </div>
+            </article>
+
+            <article class="cast" data-reveal>
+              <div class="cast__photo is-placeholder">Photo Danny</div>
+              <div class="cast__info">
+                <h3 class="cast__role">Michael</h3>
+                <p class="cast__actor">Danny Jay Harper</p>
+                <p class="cast__bio">
+                  Comédien franco-américain. Cabaret, L'Homme de la Mancha ; à
+                  l'écran dans The White Lotus (HBO).
+                </p>
+                <p class="cast__note">
+                  Joue aussi le père, Rosa, le gars au comptoir, le gars du
+                  marketing et un serveur
+                </p>
+              </div>
+            </article>
+          </section>
+
+          <!-- L'équipe créative -->
+          <section class="ttb-section" id="equipe-creative">
+            <p class="ttb-label" data-reveal>L'équipe créative</p>
+            <dl class="crew" data-reveal>
+              <div class="crew__item">
+                <dt>Mise en scène · scénographie</dt>
+                <dd>Théo Ramond</dd>
+              </div>
+              <div class="crew__item">
+                <dt>Chorégraphie</dt>
+                <dd>Emma Gonda</dd>
+              </div>
+              <div class="crew__item">
+                <dt>Direction vocale</dt>
+                <dd>Perrine Dumont</dd>
+              </div>
+              <div class="crew__item">
+                <dt>Direction musicale · piano</dt>
+                <dd>Noé Chantry</dd>
+              </div>
+              <div class="crew__item">
+                <dt>Création son</dt>
+                <dd>Clément Van den Eynde</dd>
+              </div>
+              <div class="crew__item">
+                <dt>Création lumière</dt>
+                <dd>Killian Rummens</dd>
+              </div>
+              <div class="crew__item">
+                <dt>Traduction</dt>
+                <dd>Laurence Bastin</dd>
+              </div>
+              <div class="crew__item">
+                <dt>Costumes · affiche</dt>
+                <dd>Tom Ramond</dd>
+              </div>
+              <div class="crew__item">
+                <dt>Production</dt>
+                <dd>Brendan Jacobs</dd>
+              </div>
+              <div class="crew__item">
+                <dt>Communication</dt>
+                <dd>Sibyl Edison</dd>
+              </div>
+              <!-- ⚠ À COMPLÉTER -->
+              <div class="crew__item">
+                <dt>Musiciens live</dt>
+                <dd class="is-todo">noms à compléter</dd>
+              </div>
+            </dl>
+          </section>
+
+          <!-- Toutes les dates. class="is-weekend" = highlighted tile -->
+          <section class="ttb-section" id="dates">
+            <p class="ttb-label" data-reveal>Toutes les dates</p>
+            <ul class="dates" data-reveal>
+              <li class="date">
+                <p class="date__day">
+                  vendredi · <span class="date__tag">première</span>
+                </p>
+                <p class="date__number">12</p>
+                <p class="date__times">19 h 30</p>
+              </li>
+              <li class="date">
+                <p class="date__day">samedi</p>
+                <p class="date__number">13</p>
+                <p class="date__times">15 h 00 · 19 h 30</p>
+              </li>
+              <li class="date">
+                <p class="date__day">dimanche</p>
+                <p class="date__number">14</p>
+                <p class="date__times">15 h 00 · 19 h 30</p>
+              </li>
+              <li class="date">
+                <p class="date__day">mardi</p>
+                <p class="date__number">16</p>
+                <p class="date__times">19 h 30</p>
+              </li>
+              <li class="date">
+                <p class="date__day">mercredi</p>
+                <p class="date__number">17</p>
+                <p class="date__times">19 h 30</p>
+              </li>
+              <li class="date">
+                <p class="date__day">jeudi</p>
+                <p class="date__number">18</p>
+                <p class="date__times">19 h 30</p>
+              </li>
+              <li class="date">
+                <p class="date__day">vendredi</p>
+                <p class="date__number">19</p>
+                <p class="date__times">19 h 30</p>
+              </li>
+              <li class="date">
+                <p class="date__day">
+                  samedi · <span class="date__tag">dernière</span>
+                </p>
+                <p class="date__number">20</p>
+                <p class="date__times">15 h 00 · 19 h 30</p>
+              </li>
+            </ul>
+          </section>
+
+          <!-- Coulisses: replace each placeholder with a photo, e.g.
+               <img class="backstage__photo" src="images/coulisses/repetitions.jpg" alt=""> -->
+          <section class="ttb-section" id="coulisses">
+            <p class="ttb-label" data-reveal>Coulisses</p>
+            <div class="backstage" data-reveal>
+              <figure class="backstage__item is-placeholder">
+                <figcaption>répétitions</figcaption>
+              </figure>
+              <figure class="backstage__item is-placeholder">
+                <figcaption>le décor</figcaption>
+              </figure>
+              <figure class="backstage__item is-placeholder">
+                <figcaption>les costumes</figcaption>
+              </figure>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <!-- =========================================================
+           3. CLOSING BANNER
+           ========================================================= -->
+      <section class="ttb-banner">
+        <div class="ttb-banner__inner">
+          <div class="ttb-banner__main">
+            <p class="ttb-banner__title">
+              <strong>Tic, tic, tic…</strong>
+              <span>on vous attend.</span>
+            </p>
+            <a
+              class="btn btn--red ttb-banner__cta"
+              href="https://shop.utick.net/?pos=VOLTEREXTERNE&amp;module=ACTIVITYSERIEDETAILS&amp;s=094053F9-A3B0-7A21-5502-935686807B48"
+              target="_blank"
+              rel="noopener"
+              >Réserver vos places <span aria-hidden="true">↗</span></a
+            >
+          </div>
+
+          <!-- The show's credits: rights, poster & photo credits, venue logo -->
+          <div class="ttb-banner__credits">
+            <p>
+              This production is presented in cooperation with Auteursbureau
+              ALMO on behalf of Music Theatre International (www.mtishows.eu)<br />
+              Affiche : Tom Ramond · Photo : © Kriss Logan
+            </p>
+            <!-- Venue logo: replace this placeholder with
+                 <img class="ttb-banner__venue" src="images/logo-comedie-claude-volter.svg" alt="Comédie Claude Volter"> -->
+            <p class="ttb-banner__venue is-placeholder">
+              Logo Comédie Claude Volter
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- =========================================================
+       FOOTER (same as on every page; this page's is just darker)
+       ========================================================= -->
+    <footer class="site-footer site-footer--show">
+      <div class="container">
+        <a class="site-footer__logo-link" href="index.html">
+          <img
+            class="site-footer__logo"
+            src="images/logo.svg"
+            alt="Pluridis — accueil"
+          />
+        </a>
+
+        <div class="site-footer__row">
+          <ul class="site-footer__links">
+            <li><a href="tick-tick-boom.html">tick, tick… BOOM!</a></li>
+            <li><a href="a-propos.html#histoire">Notre histoire</a></li>
+            <li><a href="index.html#contact">Contact</a></li>
+            <li>
+              <a
+                href="https://www.instagram.com/pluridis.asbl/"
+                target="_blank"
+                rel="noopener"
+                >Instagram</a
+              >
+            </li>
+            <li><a href="mentions-legales.html">Mentions légales</a></li>
+          </ul>
+          <p class="site-footer__credit">
+            Web design:
+            <a
+              href="https://sirine-hospied.vercel.app/"
+              target="_blank"
+              rel="noopener"
+              >Sirine Hospied</a
+            >
+          </p>
+        </div>
+
+        <p class="site-footer__legal">
+          <strong>Pluridis ASBL</strong> · Avenue Prince Charles de Lorraine 41,
+          1420 Braine-l’Alleud · N° d’entreprise 1039.261.166 · RPM Brabant
+          wallon · pluridisasbl@gmail.com · +32 478 05 12 09
+        </p>
+      </div>
+    </footer>
+
+    <!-- The burger menu: add these two files (CSS above, JS here) to every page -->
+    <script src="js/nav-overlay.js"></script>
+    <script src="js/main.js"></script>
+    <!-- Script for this page only: the live countdown -->
+    <script src="js/tick-tick-boom.js"></script>
+  </body>
+</html>

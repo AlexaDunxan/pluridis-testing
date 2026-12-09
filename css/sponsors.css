@@ -1,0 +1,252 @@
+/* ==========================================================================
+   PLURIDIS — Sponsors page (sponsors.html)
+   Loaded after styles.css, which holds the colours, fonts, buttons, header
+   and footer. This file only has what is specific to this page.
+
+   1. Page background & shared bits
+   2. Hero
+   3. Sponsor cards
+   4. Become a partner
+   5. Responsive
+   ========================================================================== */
+
+/* 1. PAGE BACKGROUND & SHARED BITS
+   ========================================================================== */
+.sponsors-page {
+  position: relative;
+  background: linear-gradient(
+    to bottom,
+    var(--wine-dark) 0%,
+    var(--wine) 55%,
+    var(--wine-dark) 100%
+  );
+}
+
+/* Faint logo in the background: fixed to the screen, so it stays put while
+   the page scrolls over it. Centred and sized to the screen (edges may be cut).
+   Same settings as on the À propos page. Bigger width = more zoomed in. */
+.sponsors-page__bg-logo {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  width: max(95vw, 110vh); /* fills wide screens, and tall phone screens too */
+  max-width: none;
+  opacity: 0.08;
+  transform: translate(-50%, -50%) rotate(-12deg);
+  pointer-events: none;
+}
+
+.sponsors-page section {
+  position: relative; /* above the background logo */
+}
+
+/* Small text above titles (same as on the À propos page) */
+.eyebrow {
+  margin: 0 0 0.6rem;
+  font-family: var(--font-condensed);
+  font-size: 1rem;
+}
+
+/* 2. HERO
+   ========================================================================== */
+.sponsors-hero {
+  position: relative;
+  padding: 11rem 0 0;
+}
+
+.sponsors-hero__title {
+  margin: 0 0 1.5rem;
+  font-size: clamp(3rem, 6vw, 5.2rem);
+  font-weight: 300;
+  line-height: 1;
+}
+
+.sponsors-hero__title strong {
+  font-weight: 800;
+}
+
+.sponsors-hero__intro {
+  max-width: 34rem;
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+/* 3. SPONSOR CARDS
+   ========================================================================== */
+.sponsors-list {
+  position: relative;
+  padding: 4.5rem 0 0;
+}
+
+.sponsors-list__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); /* cards per row */
+  gap: 1.6rem;
+}
+
+.sponsor-card {
+  display: flex;
+  flex-direction: column;
+  padding: 1.6rem 1.6rem 1.4rem;
+  border-radius: var(--radius-card);
+  background-color: var(--cream);
+  color: var(--wine);
+}
+
+/* Hover lift. Written with .js and [data-reveal] so it wins over the
+   entrance animation's transition (see styles.css section 12). */
+.sponsor-card,
+.js .sponsor-card[data-reveal] {
+  transition:
+    transform 0.45s cubic-bezier(0.25, 0.8, 0.25, 1),
+    opacity 0.8s ease var(--reveal-delay, 0s),
+    translate 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) var(--reveal-delay, 0s);
+}
+
+.sponsor-card:hover {
+  transform: translateY(-8px);
+}
+
+/* White box holding the logo */
+.sponsor-card__logo {
+  display: grid;
+  place-items: center;
+  height: 130px;
+  margin-bottom: 1.3rem;
+  padding: 1.2rem;
+  border: 1px solid rgba(100, 7, 13, 0.12);
+  border-radius: 18px;
+  background-color: var(--white);
+}
+
+.sponsor-card__logo img {
+  max-width: 80%;
+  max-height: 80px;
+}
+
+/* Text stand-in for sponsors whose logo we don't have yet */
+.sponsor-card__logo-text {
+  color: var(--red);
+  font-size: 1.35rem;
+  font-weight: 800;
+  line-height: 1.1;
+  text-align: center;
+}
+
+.sponsor-card__name {
+  margin: 0 0 0.6rem;
+  font-size: 1.45rem;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.sponsor-card__text {
+  margin: 0 0 1.2rem;
+  font-family: var(--font-condensed);
+  font-size: 1rem;
+  color: rgba(100, 7, 13, 0.8);
+}
+
+/* "Visiter le site": pushed to the bottom so all links line up */
+.sponsor-card__link {
+  margin-top: auto;
+  font-family: var(--font-condensed);
+  font-weight: 700;
+  color: var(--red);
+}
+
+.sponsor-card__link:hover {
+  text-decoration: underline;
+}
+
+/* 4. BECOME A PARTNER
+   ========================================================================== */
+.sponsors-cta {
+  padding: 7rem 0 8rem;
+  text-align: center;
+}
+
+.sponsors-cta__title {
+  margin: 0 0 0.6rem;
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  font-weight: 300;
+}
+
+.sponsors-cta__title strong {
+  font-weight: 800;
+}
+
+.sponsors-cta__text {
+  margin: 0 0 1.8rem;
+  color: var(--text-muted);
+}
+
+/* 5. RESPONSIVE
+   ========================================================================== */
+@media (max-width: 1000px) {
+  .sponsors-list__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .sponsors-hero {
+    padding-top: 8rem;
+  }
+
+  .sponsors-list__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Phones: compact cards, small logo square next to the name */
+@media (max-width: 700px) {
+  .sponsors-list__grid {
+    gap: 1rem;
+  }
+
+  .sponsor-card {
+    display: grid;
+    grid-template-columns: 84px 1fr;
+    gap: 0.4rem 1rem;
+    align-items: center;
+    padding: 1rem;
+    border-radius: 22px;
+  }
+
+  .sponsor-card__logo {
+    width: 84px;
+    height: 84px;
+    margin: 0;
+    padding: 0.5rem;
+    border-radius: 14px;
+  }
+
+  .sponsor-card__logo img {
+    max-width: 100%;
+    max-height: 56px;
+  }
+
+  .sponsor-card__logo-text {
+    font-size: 0.7rem;
+  }
+
+  .sponsor-card__name {
+    margin: 0;
+    font-size: 1.2rem;
+  }
+
+  .sponsor-card__text,
+  .sponsor-card__link {
+    grid-column: 1 / -1;
+  }
+
+  .sponsor-card__text {
+    margin: 0.6rem 0 0.2rem;
+    font-size: 0.95rem;
+  }
+
+  .sponsors-cta {
+    padding: 4rem 0 5rem;
+  }
+}
