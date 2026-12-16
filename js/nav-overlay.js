@@ -89,7 +89,7 @@ const NAV_OVERLAY_HTML = `
       </div>
     </div>
 
-    <img class="nav-overlay__photo" src="images/team.png" alt="L’équipe de Pluridis">
+    <img class="nav-overlay__photo" src="images/team.webp" alt="L’équipe de Pluridis">
     <a class="nav-overlay__logo" href="index.html">
       <img src="images/logo.svg" alt="Pluridis — accueil">
     </a>

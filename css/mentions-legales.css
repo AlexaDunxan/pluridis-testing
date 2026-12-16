@@ -113,6 +113,14 @@
   }
 }
 
+/* Tablets (701–1000px): white block with breathing room around it, like on desktop */
+@media (min-width: 701px) and (max-width: 1000px) {
+  .legal {
+    max-width: 86%;
+    padding: 3rem 3rem;
+  }
+}
+
 /* Phones: the white block uses more of the screen */
 @media (max-width: 700px) {
   .legal-page {

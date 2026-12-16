@@ -241,6 +241,7 @@ a {
 
 .nav__links {
   display: flex;
+  white-space: nowrap; /* "À PROPOS" stays on one line */
   gap: 0.5rem; /* small gap: the links' own padding adds the rest of the space */
   transition:
     opacity 0.3s,
@@ -346,29 +347,38 @@ a {
    ========================================================================== */
 .hero {
   position: relative;
-  min-height: 900px; /* photo + fade height (the next section overlaps its bottom, see .flow) */
+  min-height: 1020px; /* photo + fade height (the next section overlaps its bottom, see .flow) */
   padding-top: 170px;
-  /* Photo + dark overlay that fades into the wine red at the bottom.
-     The fade to red starts at 85% of the screen height (85vh) — or at 85%
-     of the hero on very tall screens, so it always ends fully red. */
+  /* Rehearsal photo (mirrored so the cast sits on the right), tinted dark
+     red, fading into the wine red at the bottom. The fade starts at 90% of
+     the screen height (90vh) — or 80% of the hero on very tall screens. */
   background-image:
     linear-gradient(
       to bottom,
-      rgba(20, 5, 5, 0.35) 0%,
-      rgba(20, 5, 5, 0.15) 45%,
-      rgba(20, 5, 5, 0.15) min(85vh, 85%),
+      rgba(45, 8, 8, 0.55) 0%,
+      rgba(45, 8, 8, 0.45) 40%,
+      rgba(45, 8, 8, 0.5) min(90vh, 80%),
       var(--wine) 100%
     ),
-    url("../images/hero-piano.jpg");
+    url("../images/hero-repetition.jpg");
   background-size: cover;
-  background-position: center 53%; /* move the photo: higher % = photo sits higher */
+  background-position: center 12%; /* move the photo: higher % = photo sits higher */
 }
 
 .hero__inner {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 1fr;
   gap: 2rem;
   align-items: start;
+}
+
+/* Desktop: hero text measured from the left edge of the screen instead
+   of the centred page column. Lower the 6vw to move it further left. */
+@media (min-width: 1001px) {
+  .hero__inner {
+    max-width: none;
+    padding-left: 6vw;
+  }
 }
 
 .hero__eyebrow {
@@ -410,10 +420,10 @@ a {
   margin-top: 2rem;
 }
 
-/* Credits block on the right, lowercase, light grey */
+/* Credits block under the buttons, lowercase, light grey */
 .hero__credits {
-  margin-top: 7rem;
-  text-align: right;
+  max-width: 600px;
+  padding-left: 0.75rem;
   color: var(--text-muted);
   font-weight: 700;
 }
@@ -431,7 +441,7 @@ a {
 
 .credits__small {
   max-width: 300px;
-  margin: 0.6rem 0 0 auto;
+  margin-top: 0.6rem;
   font-size: 0.8rem;
   font-weight: 500;
   line-height: 1.25;
@@ -696,6 +706,7 @@ a {
   max-width: 230px;
   aspect-ratio: 1 / 1;
   margin-bottom: 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.5); /* thin light outline, with or without a photo */
   border-radius: 50%;
   overflow: hidden;
   background-color: var(--placeholder);
@@ -711,7 +722,6 @@ a {
    light outline and a "+" in the middle. Disappears as soon as a photo is added. */
 .news-card__image:not(:has(img)) {
   position: relative;
-  border: 1px solid rgba(255, 255, 255, 0.5);
   background-color: rgba(
     20,
     0,
@@ -986,16 +996,57 @@ a {
     padding: 1.25rem 1.5rem;
   }
 
-  .nav__links {
-    display: none; /* links move into the burger menu */
-  }
-
   .hero {
     min-height: 0;
     padding-top: 140px;
-    padding-bottom: 22rem; /* leaves room to see the piano */
+    padding-bottom: 22rem; /* room under the text to see the photo */
+    /* Tablets (up to 1000px): photo framing.
+       size: "cover" fills the hero; "180% auto" = zoom in.
+       position: left/right %, then up/down % */
+    background-size: cover;
+    background-position: center 12%;
+  }
+}
+
+/* Links next to the burger: hidden below 900px (they're
+   in the burger menu anyway) */
+@media (max-width: 900px) {
+  .nav__links {
+    display: none;
+  }
+}
+
+/* Tablets only (701–1000px): desktop layout, scaled down */
+@media (min-width: 701px) and (max-width: 1000px) {
+  .contact__inner {
+    grid-template-columns: 0.85fr 1.15fr;
+    gap: 2rem;
   }
 
+  .contact__title {
+    font-size: clamp(
+      2.4rem,
+      5.2vw,
+      3.2rem
+    ); /* keeps "Écrivez-nous." on one line */
+  }
+
+  .contact__details {
+    font-size: 1.05rem;
+  }
+
+  .contact-form {
+    padding: 1.75rem;
+  }
+
+  .contact-form__footer {
+    flex-wrap: wrap;
+  }
+}
+
+/* Phones: the desktop layouts stack into one column (tablets keep the
+   desktop layout, just smaller) */
+@media (max-width: 700px) {
   .hero__inner {
     grid-template-columns: 1fr;
   }
@@ -1096,6 +1147,81 @@ a {
   }
 }
 
+/* Cookie banner (created by js/consent.js): small card, bottom left.
+   Both buttons look the same on purpose: refusing must be as easy as
+   accepting (GDPR). */
+.cookie-banner {
+  position: fixed;
+  bottom: 1.25rem;
+  left: 1.25rem;
+  z-index: 200; /* above the header and the burger menu */
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  width: min(420px, calc(100% - 2.5rem));
+  padding: 1.4rem 1.5rem;
+  border-radius: 22px;
+  background-color: var(--cream);
+  color: var(--wine);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.35);
+  animation: cookie-in 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@keyframes cookie-in {
+  from {
+    opacity: 0;
+    translate: 0 20px;
+  }
+}
+
+.cookie-banner__text {
+  margin: 0;
+  font-family: var(--font-condensed);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.cookie-banner__text strong {
+  display: block;
+  margin-bottom: 0.25rem;
+  font-family: var(--font-main);
+  font-size: 1.2rem;
+  font-weight: 800;
+}
+
+.cookie-banner__text a {
+  color: var(--red);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.cookie-banner__buttons {
+  display: flex;
+  gap: 0.6rem;
+}
+
+.cookie-banner__btn {
+  flex: 1;
+  padding: 0.6em 1em;
+  border: 2px solid var(--red);
+  border-radius: var(--radius-pill);
+  background-color: transparent;
+  color: var(--red);
+  font-family: var(--font-main);
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    background-color 0.2s,
+    color 0.2s;
+}
+
+.cookie-banner__btn:hover,
+.cookie-banner__btn:focus-visible {
+  background-color: var(--red);
+  color: var(--white);
+}
+
 /* Phones: layout tuned for small screens (header, footer, home page).
    Page-specific phone rules are at the end of each page's own CSS file. */
 @media (max-width: 700px) {
@@ -1170,6 +1296,12 @@ a {
     color: var(--white);
   }
 
+  .cookie-banner {
+    bottom: 0.75rem;
+    left: 0.75rem;
+    width: calc(100% - 1.5rem);
+  }
+
   .site-footer__legal {
     margin-top: 0.75rem;
     text-align: left;
@@ -1179,8 +1311,31 @@ a {
 
   /* Home: hero */
   .hero {
-    padding-top: 120px;
+    /* Photo width on phones: 100vw = the whole photo fits the screen width,
+       so all three people are always visible. Raise it (e.g. 120vw) to zoom in. */
+    --hero-photo-width: 140vw;
+    --hero-photo-height: calc(
+      var(--hero-photo-width) * 1.134 + 6px
+    ); /* photo ratio, + 6px so the tint covers the photo's bottom edge */
+
+    padding-top: 40vh; /* text starts halfway down the screen, photo above it */
     padding-bottom: 13rem;
+    /* Phones: the photo sits at the top (aligned right), with its own red
+       tint that fades into the wine red at the photo's bottom edge */
+    background-color: var(--wine);
+    background-image:
+      linear-gradient(
+        to bottom,
+        rgba(45, 8, 8, 0.5) 0%,
+        rgba(45, 8, 8, 0.45) 55%,
+        var(--wine) 97% /* solid red slightly before the edge: no seam */
+      ),
+      url("../images/hero-repetition.jpg");
+    background-size:
+      var(--hero-photo-width) var(--hero-photo-height),
+      var(--hero-photo-width) auto;
+    background-position: 100% 0%; /* right, top */
+    background-repeat: no-repeat;
   }
 
   .hero__eyebrow {
@@ -1210,10 +1365,15 @@ a {
     font-size: 1.1rem;
   }
 
+  /* Space between the buttons and the credits below them */
+  .hero__inner {
+    gap: 1.25rem;
+  }
+
   /* Legal credits: smaller and quieter, under a thin line */
   .hero__credits {
-    margin-top: 2.5rem;
-    padding-top: 1.25rem;
+    margin-top: 0;
+    padding-top: 1rem;
     border-top: 1px solid rgba(255, 255, 255, 0.2);
     opacity: 0.75;
   }

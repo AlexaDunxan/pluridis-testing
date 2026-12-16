@@ -455,10 +455,26 @@
 }
 
 .member-card__links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.9rem; /* row gap | space on each side of the dots */
   margin-top: 1.4rem;
   font-family: var(--font-condensed);
   font-size: 0.8rem;
   color: var(--wine-dark);
+}
+
+/* Small dot between two links (drawn before every link except the first) */
+.member-card__links a + a::before {
+  content: "";
+  display: inline-block;
+  width: 4px;
+  height: 4px;
+  margin-right: 0.9rem; /* keep equal to the gap above */
+  border-radius: 50%;
+  background-color: var(--wine-dark);
+  vertical-align: middle;
 }
 
 .member-card__links a:hover {
@@ -911,10 +927,71 @@
   .creations__list {
     grid-template-columns: repeat(2, 1fr);
   }
+
+  /* Stars: smaller gap under the text */
+  .missions__stars {
+    height: 100px;
+    margin: 1.5rem 0 1.5rem 4rem;
+  }
 }
 
-/* Tablet */
-@media (max-width: 1000px) {
+/* Tablets only (701–1000px): same layout as desktop, scaled down */
+@media (min-width: 701px) and (max-width: 1000px) {
+  /* Red logo: smaller and tucked into the corner, clear of the text */
+  .about-hero__logo {
+    top: -60px;
+    right: -9vw;
+    width: 44vw;
+  }
+
+  .about-hero__intro {
+    max-width: 62%;
+    font-size: 1.15rem;
+  }
+
+  .history__inner {
+    gap: 2.5rem;
+  }
+
+  /* Team: names a bit smaller so the card gets more room */
+  .team__inner {
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 2rem;
+  }
+
+  .team__name {
+    font-size: clamp(1.9rem, 3.9vw, 2.5rem);
+  }
+
+  .member-card {
+    padding: 1.5rem 1.75rem 1.25rem;
+  }
+
+  .member-card__photo {
+    max-width: 230px;
+    margin-inline: auto;
+  }
+
+  .member-card__bio {
+    text-align: left; /* justified text leaves big gaps in a narrow card */
+  }
+
+  /* Production card: poster as a wide banner on top, text underneath */
+  .production-card {
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .production-card__poster {
+    width: 100%;
+    aspect-ratio: 2.6 / 1;
+    object-position: center 30%;
+  }
+}
+
+/* Phones: the desktop layouts stack into one column (tablets keep the
+   desktop layout, just smaller: see the 1200px block above) */
+@media (max-width: 700px) {
   .about-hero {
     padding-top: 160px;
   }
@@ -1214,7 +1291,7 @@
 
   .missions__stars {
     position: absolute;
-    top: 4.4rem; /* level with the short "scène," line */
+    top: 5.2rem; /* level with the short second line of the title */
     right: 0;
     width: 110px;
     height: 95px;

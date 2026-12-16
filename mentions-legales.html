@@ -79,7 +79,9 @@
         <article class="legal" data-reveal>
           <header class="legal__header">
             <h1 class="legal__title">Mentions légales</h1>
-            <p class="legal__updated">Dernière mise à jour : 7 décembre 2026</p>
+            <p class="legal__updated">
+              Dernière mise à jour : 14 décembre 2026
+            </p>
           </header>
 
           <section class="legal__section">
@@ -199,15 +201,51 @@
             </p>
           </section>
 
-          <!-- Update this section if a Meta Pixel or statistics tool is added
-               (a cookie banner will then be needed), or if the fonts are
-               self-hosted (then remove the Google Fonts sentence). -->
-          <section class="legal__section">
-            <h2>6. Cookies</h2>
+          <!-- The cookie banner and the Pixel are in js/consent.js.
+               If the fonts are self-hosted one day, remove the Google Fonts
+               paragraph. -->
+          <section class="legal__section" id="cookies">
+            <h2>6. Cookies et traceurs</h2>
             <p>
-              Ce site n’utilise aucun cookie de mesure d’audience ni de
-              publicité. Les polices de caractères sont chargées depuis Google
-              Fonts, ce qui transmet votre adresse IP aux serveurs de Google.
+              Lors de votre première visite, un bandeau vous demande si vous
+              acceptez les traceurs publicitaires. Refuser est aussi simple
+              qu’accepter, et le site fonctionne de la même manière dans les
+              deux cas.
+            </p>
+
+            <h3>Pixel Meta (Facebook et Instagram)</h3>
+            <p>
+              Uniquement si vous l’acceptez, nous utilisons le pixel de Meta. Il
+              nous permet de mesurer l’efficacité de nos publicités sur Facebook
+              et Instagram (par exemple, combien de personnes visitent le site
+              après avoir vu une annonce) et de proposer nos spectacles aux
+              personnes susceptibles de s’y intéresser. Pour cela, il transmet à
+              Meta Platforms Ireland Ltd. des informations sur votre visite
+              (pages vues, adresse IP, navigateur) et dépose des cookies (_fbp,
+              _fbc) dans votre navigateur. Meta traite ces données selon sa
+              propre
+              <a
+                href="https://www.facebook.com/privacy/policy/"
+                target="_blank"
+                rel="noopener"
+                >politique de confidentialité</a
+              >.
+            </p>
+
+            <h3>Votre choix</h3>
+            <p>
+              Votre choix est enregistré dans votre navigateur pendant 6 mois,
+              puis la question vous est reposée. Vous pouvez le modifier à tout
+              moment via le lien
+              <a href="#cookies" data-cookie-settings>Cookies</a> en bas de
+              chaque page, ou en effaçant les données du site dans votre
+              navigateur.
+            </p>
+
+            <h3>Polices de caractères</h3>
+            <p>
+              Les polices de caractères sont chargées depuis Google Fonts, ce
+              qui transmet votre adresse IP aux serveurs de Google.
             </p>
           </section>
 
@@ -230,8 +268,24 @@
             </p>
           </section>
 
+          <!-- The side panel of the show page links here (#billets) -->
+          <section class="legal__section" id="billets">
+            <h2>9. Billets et remboursement</h2>
+            <p>
+              Les billets sont vendus via la billetterie de la Comédie Royale
+              Claude Volter (Utick), dont les conditions s’appliquent. Les
+              billets ne sont ni remboursables ni échangeables, sauf en cas
+              d’annulation du spectacle.
+            </p>
+            <p>
+              En cas d’annulation par le théâtre, vous avez le choix entre le
+              remboursement intégral de vos billets ou leur report sur une autre
+              date.
+            </p>
+          </section>
+
           <section class="legal__section">
-            <h2>9. Droit applicable</h2>
+            <h2>10. Droit applicable</h2>
             <p>
               Les présentes mentions légales sont soumises au droit belge. En
               cas de litige, les tribunaux de l’arrondissement judiciaire du
@@ -266,6 +320,8 @@
               >
             </li>
             <li><a href="mentions-legales.html">Mentions légales</a></li>
+            <!-- Opens the cookie banner again (js/consent.js) -->
+            <li><a href="#cookies" data-cookie-settings>Cookies</a></li>
           </ul>
           <p class="site-footer__credit">
             Web design:
@@ -286,6 +342,8 @@
       </div>
     </footer>
 
+    <!-- Cookie banner + Meta Pixel (the Pixel only loads after "Accepter") -->
+    <script src="js/consent.js"></script>
     <script src="js/nav-overlay.js"></script>
     <script src="js/main.js"></script>
   </body>

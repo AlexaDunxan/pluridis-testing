@@ -183,7 +183,15 @@
 
 /* 5. RESPONSIVE
    ========================================================================== */
-@media (max-width: 1000px) {
+/* Tablets (701–1000px): same 3 columns as desktop, tighter spacing */
+@media (min-width: 701px) and (max-width: 1000px) {
+  .sponsors-list__grid {
+    gap: 1rem;
+  }
+}
+
+/* Small tablets and large phones (up to 820px): 2 columns, so the logos stay readable */
+@media (max-width: 820px) {
   .sponsors-list__grid {
     grid-template-columns: repeat(2, 1fr);
   }

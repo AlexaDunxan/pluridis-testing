@@ -22,7 +22,7 @@ pluridis-site/
 │   ├── a-propos.js       ← À propos only: team hover, missions animation
 │   └── tick-tick-boom.js ← Tick, tick… BOOM! only: live countdown to the première
 └── images/
-    ├── hero-piano.jpg
+    ├── hero-repetition.jpg
     ├── logo.svg          ← black logo, shown white on the site with a CSS filter
     ├── logo-outline.svg  ← faint logo in the background of the burger menu
     ├── logo-symbol-red.svg  ← red logo symbol in the À propos hero
@@ -95,6 +95,17 @@ with Figma, export the line as SVG and paste its `d="…"` into the `<path>`.
 - The sponsors here and in the home page band are two separate lists: update both.
 - The "Devenir partenaire" button goes to the contact form on the home page.
 
+## Cookie banner + Meta Pixel (js/consent.js)
+
+- The Meta Pixel (ID `1695142048787003`) only loads **after** the visitor clicks "Accepter"
+  in the cookie banner (GDPR). Never paste the Pixel code directly into a page.
+- The choice is remembered for 6 months in the browser (localStorage). The "Cookies" link in
+  every footer (`data-cookie-settings`) shows the banner again.
+- Change the Pixel ID or the banner text at the top of `js/consent.js`; the banner's look is
+  in `css/styles.css` (search for "Cookie banner").
+- To test the banner again in your browser: DevTools → Application → Local Storage → delete
+  `pluridis-cookie-consent`.
+
 ## Burger menu (nav overlay)
 
 The menu's HTML is written once, in `js/nav-overlay.js`, and added to every page that loads it.
@@ -120,8 +131,8 @@ The success/error texts are in `js/main.js` (`MESSAGES`).
 - Fill in the `#` links: the Pluridis LinkedIn (burger menu, `js/nav-overlay.js`) and the
   sponsors' websites (`sponsors.html`). Instagram (`@pluridis.asbl`) and Facebook are already linked.
 - **Mentions légales** (`mentions-legales.html`): a draft to be checked by the client. Fill in the
-  `[à compléter]` bits (site address, publication manager, host, data retention time). Update section 6 (Cookies) if a Meta Pixel is added
-  or the fonts are self-hosted.
+  `[à compléter]` bits (site address, publication manager, host, data retention time). Update section 6 (Cookies) if another tracking tool is
+  added or the fonts are self-hosted.
 - GDPR: Google Fonts loads from Google's servers. For a Belgian/EU site it's safer to self-host:
   download Bricolage Grotesque and Roboto Condensed (e.g. via https://gwfh.mranftl.com), put them in
   `/fonts`, and replace the `<link>` to Google with `@font-face` rules.

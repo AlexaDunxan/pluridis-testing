@@ -256,7 +256,7 @@
             <div class="news__list">
               <article class="news-card" data-reveal>
                 <div class="news-card__image">
-                  <!-- <img src="images/news-1.jpg" alt=""> -->
+                  <img src="images/news-1.jpg" alt="Portrait de Loïc Suberville" />
                 </div>
                 <p class="news-card__category">Distribution</p>
                 <h3 class="news-card__title">Loïc Suberville sera Jon</h3>
@@ -267,7 +267,7 @@
 
               <article class="news-card" data-reveal>
                 <div class="news-card__image">
-                  <!-- <img src="images/news-2.jpg" alt=""> -->
+                  <img src="images/news-2.jpg" alt="Lucie, Loïc et Danny en répétition" />
                 </div>
                 <p class="news-card__category">Résidence</p>
                 <h3 class="news-card__title">Les répétitions ont commencé</h3>
@@ -352,7 +352,7 @@
               <input
                 type="hidden"
                 name="access_key"
-                value="YOUR_ACCESS_KEY_HERE"
+                value="76128461-6a4b-4447-8208-539563e36406"
               />
               <input
                 type="hidden"
@@ -464,6 +464,8 @@
               >
             </li>
             <li><a href="mentions-legales.html">Mentions légales</a></li>
+            <!-- Opens the cookie banner again (js/consent.js) -->
+            <li><a href="#cookies" data-cookie-settings>Cookies</a></li>
           </ul>
           <p class="site-footer__credit">
             Web design:
@@ -485,6 +487,8 @@
     </footer>
 
     <!-- The burger menu: add these two files (CSS above, JS here) to every page -->
+    <!-- Cookie banner + Meta Pixel (the Pixel only loads after "Accepter") -->
+    <script src="js/consent.js"></script>
     <script src="js/nav-overlay.js"></script>
     <script src="js/main.js"></script>
   </body>

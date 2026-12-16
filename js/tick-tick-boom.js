@@ -2,6 +2,7 @@
    PLURIDIS — tick, tick… BOOM! page script
    1. Live countdown to the première (hero + booking panel)
    2. Booking panel slides in after the hero and out at the end
+   3. Booking panel always fits the screen height (desktop)
    ========================================================================== */
 
 /* 1. COUNTDOWN
@@ -70,4 +71,26 @@ if (panel && body) {
   updatePanel();
   window.addEventListener("scroll", updatePanel, { passive: true });
   window.addEventListener("resize", updatePanel);
+}
+
+/* 3. PANEL FITS THE SCREEN (desktop)
+   The CSS already tightens the panel on shorter screens. If the content is
+   still taller than the screen, it gets shrunk (zoom) just enough to fit,
+   so the panel never needs to scroll. Phones and tablets are left alone.
+   ========================================================================== */
+const panelInner = document.querySelector(".ttb-panel__inner");
+const desktop = window.matchMedia("(min-width: 1001px)");
+
+function fitPanel() {
+  panelInner.style.zoom = ""; // measure at normal size first
+  if (!desktop.matches) return;
+  const roomForNavbar = parseFloat(getComputedStyle(panel).paddingTop);
+  const ratio = (panel.clientHeight - roomForNavbar) / panelInner.scrollHeight;
+  if (ratio < 1) panelInner.style.zoom = ratio;
+}
+
+if (panel && panelInner) {
+  fitPanel();
+  window.addEventListener("resize", fitPanel);
+  window.addEventListener("load", fitPanel); // again once fonts and images are in
 }

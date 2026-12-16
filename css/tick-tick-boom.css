@@ -355,6 +355,7 @@
   font-size: min(1.6rem, 2.9vh);
   font-weight: 700;
   line-height: 1.1;
+  white-space: nowrap; /* only breaks where the <br /> is */
 }
 
 .ttb-pill__venue svg {
@@ -440,7 +441,7 @@
     left: 0;
     z-index: 5; /* under the navbar */
     width: var(--panel-width);
-    overflow-y: auto; /* on very short screens the panel itself can scroll */
+    overflow: hidden; /* never scrolls: the content shrinks to fit the screen height (see below) */
   }
 
   .js .ttb-panel {
@@ -455,6 +456,70 @@
 
 .ttb-panel__inner {
   padding: 7rem 2.9rem 3rem; /* top padding leaves room for the navbar */
+}
+
+/* Desktop: everything in the panel fits in the screen height, without
+   scrolling. Each size is "min(normal size, share of the screen height)":
+   on tall screens the normal size wins, on shorter screens the vh value
+   takes over and the panel tightens up. */
+@media (min-width: 1001px) {
+  /* Room for the navbar is on the panel itself, so it never shrinks */
+  .ttb-panel {
+    padding-top: max(80px, min(7rem, 12vh));
+  }
+
+  .ttb-panel__inner {
+    padding-top: 0;
+    padding-bottom: min(3rem, 3vh);
+  }
+
+  .ttb-panel__poster {
+    width: min(130px, 13.5vh);
+  }
+
+  .ttb-panel__dates {
+    font-size: min(2.1rem, 3.6vh);
+  }
+
+  .ttb-panel__venue {
+    margin-top: min(1.75rem, 2.4vh);
+    font-size: min(1.5rem, 2.6vh);
+  }
+
+  .countdown--panel {
+    margin-top: min(1.75rem, 2.4vh);
+  }
+
+  .countdown--panel .countdown__tile {
+    height: min(76px, 8vh);
+  }
+
+  .countdown--panel .countdown__value {
+    font-size: min(1.75rem, 3vh);
+  }
+
+  .ttb-prices {
+    margin-top: min(1.6rem, 2.2vh);
+  }
+
+  .ttb-price strong {
+    font-size: min(2.9rem, 5vh);
+  }
+
+  .ttb-panel__cta {
+    margin-top: min(1.75rem, 2.4vh);
+  }
+
+  .ttb-panel__info {
+    margin-top: min(2rem, 2.4vh);
+    padding-top: min(1.25rem, 1.8vh);
+    font-size: clamp(0.7rem, 1.35vh, 0.8rem);
+  }
+
+  .ttb-panel__info--notes {
+    margin-top: min(1rem, 1.4vh);
+    padding-top: min(1rem, 1.4vh);
+  }
 }
 
 .ttb-panel__top {
@@ -547,6 +612,30 @@
 .ttb-panel__info li:not(:last-child)::after {
   content: "·";
   margin: 0 0.5em;
+}
+
+/* Longer notes (warnings, arrival, refunds): one per line, no dots */
+.ttb-panel__info--notes {
+  display: block;
+  margin-top: 1rem;
+  padding-top: 1rem;
+}
+
+.ttb-panel__info--notes li {
+  white-space: normal;
+}
+
+.ttb-panel__info--notes li + li {
+  margin-top: 0.4rem;
+}
+
+.ttb-panel__info--notes li::after {
+  display: none;
+}
+
+.ttb-panel__info--notes a {
+  color: var(--mint);
+  text-decoration: underline;
 }
 
 /* 6. CONTENT: SPECTACLE, TEASER, QUOTE
@@ -913,7 +1002,8 @@
 
 .ttb-banner__venue {
   flex-shrink: 0;
-  max-height: 56px;
+  width: auto;
+  height: 64px; /* logo height: change this to make it bigger or smaller */
 }
 
 .ttb-banner__venue.is-placeholder {
@@ -1019,6 +1109,91 @@
   }
 }
 
+/* Tablets only (701–1000px): closer to desktop, just smaller.
+   Hero: poster and text side by side. Booking panel: a full-width band
+   with its content in two columns. */
+@media (min-width: 701px) and (max-width: 1000px) {
+  .ttb-hero {
+    display: flex;
+    padding: 130px 0 4rem;
+  }
+
+  .ttb-hero__inner {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr);
+    gap: 2.5rem;
+    max-width: none;
+    padding: 0 2rem;
+  }
+
+  .ttb-hero__poster {
+    width: 100%;
+    max-width: none;
+  }
+
+  .ttb-hero .btn {
+    font-size: clamp(1rem, 2.1vw, 1.3rem);
+    white-space: nowrap;
+  }
+
+  /* Dates + venue pill: tighter so it fits next to the poster */
+  .ttb-pill {
+    gap: 1rem;
+    padding: 0.8rem 1.4rem;
+  }
+
+  .ttb-pill__dates {
+    padding-right: 1rem;
+  }
+
+  .ttb-pill__dates strong {
+    font-size: clamp(1.5rem, 3vw, 2.2rem);
+  }
+
+  .ttb-pill__dates span {
+    font-size: 0.85rem;
+  }
+
+  .ttb-pill__venue {
+    gap: 0.5rem;
+    font-size: clamp(0.95rem, 1.9vw, 1.3rem);
+  }
+
+  .ttb-pill__venue svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  /* Panel content in two columns: poster, dates, venue and countdown on
+     the left; prices, button and practical info on the right */
+  .ttb-panel__inner {
+    max-width: 920px;
+    padding: 3rem 2rem;
+    columns: 2;
+    column-gap: 3rem;
+  }
+
+  .ttb-panel__inner > * {
+    break-inside: avoid;
+  }
+
+  .ttb-prices {
+    break-before: column; /* starts the right column */
+    margin-top: 0;
+  }
+
+  .ttb-content {
+    max-width: 820px;
+    padding: 4rem 2rem;
+  }
+
+  /* Closing banner: title and button side by side, like on desktop */
+  .ttb-banner__main,
+  .ttb-banner__credits {
+    flex-direction: row;
+    align-items: center;
+  }
+}
+
 /* Mobile */
 @media (max-width: 640px) {
   .ttb-hero__title {
@@ -1088,6 +1263,97 @@
   }
 }
 
+/* ACCÈS: how to get to the theatre
+   ========================================================================== */
+.access__address {
+  margin-top: 0.75rem;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  color: var(--text-soft);
+}
+
+/* "Itinéraire" link to Google Maps */
+.access__map {
+  display: inline-block;
+  margin-left: 0.6rem;
+  font-weight: 700;
+  color: var(--mint);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.access__map:hover {
+  color: var(--white);
+}
+
+.access {
+  margin: 2rem 0 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+  list-style: none;
+}
+
+/* One line: coloured tag on the left, stop on the right */
+.access__item {
+  display: grid;
+  grid-template-columns: 9.5rem 1fr;
+  gap: 1.5rem;
+  align-items: center;
+  padding: 1.1rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.access__item p {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 1.05rem;
+}
+
+.access__note {
+  margin-left: 0.4rem;
+  font-family: var(--font-serif);
+  font-style: italic;
+  color: var(--mint);
+}
+
+/* The coloured pill: "Bus 36", "Métro 5"… */
+.access__tag {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  padding: 0.45em 0.9em;
+  border-radius: var(--radius-pill, 999px);
+  background-color: var(--mint);
+  color: #1d1a5c;
+  font-family: var(--font-main);
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* Accessibility line: white tag with the wheelchair icon */
+.access__item--pmr .access__tag {
+  background-color: var(--white);
+}
+
+.access__tag svg {
+  width: 1.2em;
+  height: 1.2em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.access__tag svg circle {
+  fill: currentColor;
+  stroke: none;
+}
+
 /* Phones: layout tuned for small screens */
 @media (max-width: 700px) {
   .ttb-hero {
@@ -1098,6 +1364,34 @@
     display: block;
     max-width: 300px;
     margin: 0 auto;
+  }
+
+  .ttb-hero__content {
+    min-width: 0; /* lets the content shrink to the screen width */
+  }
+
+  /* Dates + venue pill: fits the screen width */
+  .ttb-pill {
+    gap: 0.9rem;
+    padding: 0.8rem 1.1rem;
+  }
+
+  .ttb-pill__dates {
+    padding-right: 0.9rem;
+  }
+
+  .ttb-pill__dates strong {
+    font-size: 1.6rem;
+  }
+
+  .ttb-pill__venue {
+    gap: 0.45rem;
+    font-size: 1rem;
+  }
+
+  .ttb-pill__venue svg {
+    width: 20px;
+    height: 20px;
   }
 
   .ttb-hero__buttons .btn {
@@ -1149,6 +1443,17 @@
 
   .cast__bio {
     grid-column: 1 / -1;
+  }
+
+  /* Accès: tag above the text */
+  .access__item {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+  }
+
+  .access__note {
+    display: block;
+    margin: 0.15rem 0 0;
   }
 
   /* Coulisses: a row you swipe sideways */
