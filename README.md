@@ -89,10 +89,12 @@ with Figma, export the line as SVG and paste its `d="…"` into the `<path>`.
 
 - **Add a sponsor**: copy a whole `<article class="sponsor-card">` (with the comment above it),
   paste it where it should appear and change the logo, name, text and link. The grid places
-  the cards itself, 3 per row (2 on tablets, 1 on phones).
+  the cards itself, up to 3 per row, centred (2 on small tablets, 1 on phones).
 - **Logos** go in `images/sponsors/`. Red (#f40000) versions look best in the white logo box.
   Sponsors without a logo yet use a red text stand-in (`sponsor-card__logo-text`).
 - The sponsors here and in the home page band are two separate lists: update both.
+  In the band, each logo is a link (`<a class="sponsor__link" href="...">`); the band repeats
+  the logos by itself so it's always full, however few sponsors there are.
 - The "Devenir partenaire" button goes to the contact form on the home page.
 
 ## Cookie banner + Meta Pixel (js/consent.js)

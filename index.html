@@ -189,57 +189,46 @@
 
         <!-- =========================================================
              SPONSORS — scrolling band
-             Logos are red versions of the SVGs in images/sponsors/
-             (the "-original" files keep the sponsors' own colours).
-             To add a logo: put the SVG in images/sponsors/ and copy one of the
-             <li> with an <img> below, changing the file name and alt text.
-             The list is duplicated automatically by js/main.js so it loops.
+             Each logo links to the sponsor's website.
+             Logos are red versions in images/sponsors/ (the "-original"
+             files keep the sponsors' own colours).
+             To add a sponsor: put the logo in images/sponsors/ and copy one
+             <li> below, changing the link, file name and alt text.
+             js/main.js repeats the list automatically so the band is always
+             full and loops endlessly.
              ========================================================= -->
         <section class="sponsors" id="sponsors" aria-label="Nos sponsors">
           <p class="sponsors__label">Merci à nos Sponsors</p>
           <div class="sponsors__viewport">
             <ul class="sponsors__track">
-              <!-- ⚠ FILLER for the client preview, not a sponsor: remove before launch -->
               <li class="sponsor">
-                <span class="sponsor__placeholder"
-                  >Centre culturel <strong>Montvelours</strong></span
+                <a
+                  class="sponsor__link"
+                  href="https://www.laferme.be/"
+                  target="_blank"
+                  rel="noopener"
                 >
+                  <img
+                    class="sponsor__logo"
+                    src="images/sponsors/la-ferme.svg"
+                    alt="La Ferme!"
+                  />
+                </a>
               </li>
 
               <li class="sponsor">
-                <img
-                  class="sponsor__logo"
-                  src="images/sponsors/la-ferme.svg"
-                  alt="La Ferme!"
-                />
-              </li>
-
-              <!-- ⚠ FILLER for the client preview, not a sponsor: remove before launch -->
-              <li class="sponsor">
-                <img
-                  class="sponsor__logo"
-                  src="images/sponsors/centre-culturel-bw.svg"
-                  alt="Centre culturel du Brabant wallon"
-                />
-              </li>
-
-              <!-- SPOTT: real sponsor, logo file still to come (replace this text with the logo) -->
-              <li class="sponsor">
-                <span class="sponsor__placeholder"><strong>SPOTT</strong></span>
-              </li>
-
-              <!-- ⚠ FILLER for the client preview, not a sponsor: remove before launch -->
-              <li class="sponsor">
-                <span class="sponsor__placeholder"
-                  >Maison des Arts <strong>Ferrand</strong></span
+                <a
+                  class="sponsor__link"
+                  href="https://www.comedievolter.be/"
+                  target="_blank"
+                  rel="noopener"
                 >
-              </li>
-
-              <!-- ⚠ FILLER for the client preview, not a sponsor: remove before launch -->
-              <li class="sponsor">
-                <span class="sponsor__placeholder"
-                  ><em>Théâtre de la Girouette</em></span
-                >
+                  <img
+                    class="sponsor__logo sponsor__logo--tall"
+                    src="images/sponsors/comedie-volter.png"
+                    alt="Comédie Royale Claude Volter"
+                  />
+                </a>
               </li>
             </ul>
           </div>
@@ -256,7 +245,10 @@
             <div class="news__list">
               <article class="news-card" data-reveal>
                 <div class="news-card__image">
-                  <img src="images/news-1.jpg" alt="Portrait de Loïc Suberville" />
+                  <img
+                    src="images/news-1.jpg"
+                    alt="Portrait de Loïc Suberville"
+                  />
                 </div>
                 <p class="news-card__category">Distribution</p>
                 <h3 class="news-card__title">Loïc Suberville sera Jon</h3>
@@ -267,7 +259,10 @@
 
               <article class="news-card" data-reveal>
                 <div class="news-card__image">
-                  <img src="images/news-2.jpg" alt="Lucie, Loïc et Danny en répétition" />
+                  <img
+                    src="images/news-2.jpg"
+                    alt="Lucie, Loïc et Danny en répétition"
+                  />
                 </div>
                 <p class="news-card__category">Résidence</p>
                 <h3 class="news-card__title">Les répétitions ont commencé</h3>

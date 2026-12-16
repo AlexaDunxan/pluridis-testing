@@ -629,6 +629,24 @@ a {
   width: auto;
 }
 
+/* Square-ish logos (Comédie Volter) need a bit more height to read well */
+.sponsor__logo--tall {
+  height: calc(var(--logo-height) * 1.5);
+}
+
+/* Each logo links to the sponsor's website */
+.sponsor__link {
+  display: block;
+  transition:
+    opacity 0.2s,
+    transform 0.2s;
+}
+
+.sponsor__link:hover {
+  opacity: 0.75;
+  transform: scale(1.05);
+}
+
 /* Text stand-ins for logos we don't have yet */
 .sponsor__placeholder {
   font-family: var(--font-condensed);
@@ -1262,6 +1280,17 @@ a {
   .news__list > * {
     flex: 0 0 62%; /* card width: smaller = narrower, more of the next one shows */
     scroll-snap-align: start;
+  }
+
+  /* The row only scrolls sideways. The cards fade in without rising:
+     rising, they would stick out of the bottom of the row and make it
+     scroll up and down (cutting off the top of the photos). */
+  .news__list {
+    overflow-y: hidden;
+  }
+
+  .js .news__list > [data-reveal] {
+    translate: none;
   }
 
   /* Footer: logo, links in two columns, then credit and legal line */

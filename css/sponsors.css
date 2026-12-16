@@ -80,7 +80,9 @@
 
 .sponsors-list__grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr); /* cards per row */
+  /* up to 3 cards per row, each max 360px wide, centred as a group */
+  grid-template-columns: repeat(auto-fit, minmax(240px, 360px));
+  justify-content: center;
   gap: 1.6rem;
 }
 

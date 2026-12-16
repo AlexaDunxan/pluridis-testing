@@ -23,7 +23,29 @@ function showMember(memberId) {
   memberCards.forEach((card) => {
     card.classList.toggle("is-active", card.dataset.member === memberId);
   });
+
+  fitActiveCard();
 }
+
+/* Every card fits inside the screen: if the shown card is taller than the
+   screen (minus ROOM_ABOVE for the navbar), its photo shrinks step by step
+   (and the text a little) until it fits. Sizes are in css/a-propos.css
+   (--fit on .member-card__photo and .member-card__bio). */
+const ROOM_ABOVE = 110; // px kept free for the navbar
+
+function fitActiveCard() {
+  const card = document.querySelector(".member-card.is-active");
+  if (!card) return;
+  const maxHeight = window.innerHeight - ROOM_ABOVE;
+  let fit = 1;
+  card.style.setProperty("--fit", fit);
+  while (card.offsetHeight > maxHeight && fit > 0.3) {
+    fit -= 0.05;
+    card.style.setProperty("--fit", fit.toFixed(2));
+  }
+}
+
+window.addEventListener("resize", fitActiveCard);
 
 /* On phones the names are a sideways row of pills: this scrolls the row
    (never the page) so the chosen pill sits on the left edge, and the next

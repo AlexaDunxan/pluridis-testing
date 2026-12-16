@@ -57,7 +57,7 @@
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  padding: 3.5rem 2.5rem 2rem 3.5rem;
+  padding: min(3.5rem, 6vh) 2.5rem min(2rem, 3.5vh) 3.5rem;
   background-color: var(--wine-dark);
 }
 
@@ -96,7 +96,7 @@
   display: inline-block;
   font-size: min(
     7.3vw,
-    13vh
+    10.5vh
   ); /* scales with both width and height of the screen */
   font-weight: 800;
   line-height: 1.12;
@@ -131,7 +131,7 @@
 
 /* Socials & legal, at the bottom */
 .nav-overlay__socials li + li {
-  margin-top: 0.35rem;
+  margin-top: min(0.35rem, 0.6vh);
 }
 
 .nav-overlay__socials a,
@@ -140,7 +140,7 @@
   align-items: center;
   gap: 0.5rem;
   font-family: var(--font-condensed);
-  font-size: 1.15rem;
+  font-size: clamp(0.85rem, 2.1vh, 1.15rem);
   transition: color 0.2s;
 }
 
@@ -174,6 +174,8 @@
 /* 3. RIGHT HALF
    ========================================================================== */
 .nav-overlay__panel--right {
+  display: flex;
+  flex-direction: column; /* text on top, photo underneath: they never overlap */
   overflow: hidden; /* clips the background logo to this half only */
   background-color: var(--wine);
 }
@@ -193,7 +195,8 @@
 /* "✱ LA TEAM ✱" + text */
 .nav-overlay__team {
   position: relative; /* above the background logo */
-  padding: 4.5rem 2rem 0;
+  flex-shrink: 0;
+  padding: min(4.5rem, 7vh) 2rem min(1.5rem, 2.5vh);
 }
 
 .nav-overlay__title {
@@ -201,7 +204,7 @@
   align-items: center;
   justify-content: center;
   gap: 0.1em;
-  font-size: min(6.8vw, 12vh);
+  font-size: min(6.8vw, 9.5vh);
   font-weight: 800;
   line-height: 1;
   text-transform: uppercase;
@@ -223,24 +226,24 @@
 
 .nav-overlay__text {
   max-width: 400px;
-  margin: 1.5rem 0 0 28%;
+  margin: min(1.5rem, 2.2vh) 0 0 28%;
   font-family: var(--font-condensed);
-  font-size: 1.3rem;
+  font-size: clamp(0.95rem, 2.3vh, 1.3rem);
   line-height: 1.2;
 }
 
 .nav-overlay__name {
   margin-top: 0.4rem;
   font-family: var(--font-main);
-  font-size: 2.3rem;
+  font-size: clamp(1.5rem, 4vh, 2.3rem);
 }
 
 .nav-overlay__btn {
-  margin-top: 0.75rem;
+  margin-top: min(0.75rem, 1.2vh);
   background-color: var(--cream);
   color: var(--red);
   font-family: var(--font-condensed);
-  font-size: 1.5rem;
+  font-size: clamp(1.05rem, 2.6vh, 1.5rem);
 }
 
 .nav-overlay__btn:hover {
@@ -248,15 +251,17 @@
   color: var(--white);
 }
 
-/* Team photo: always touches the left and right edges of this half */
+/* Team photo: fills the space left under the text, edge to edge.
+   On tall screens it shows whole, sitting at the bottom; on shorter ones
+   it gets shorter, trimming its bottom (the people's heads stay). */
 .nav-overlay__photo {
-  position: absolute;
-  left: 0;
-  bottom: 0;
+  position: relative;
+  flex: 0 1 auto;
   width: 100%;
   height: auto;
-  max-height: 58%; /* on short screens, keeps room for the text… */
-  object-fit: cover; /* …by trimming the bottom instead of shrinking */
+  min-height: 0;
+  margin-top: auto;
+  object-fit: cover;
   object-position: top;
 }
 
@@ -264,8 +269,8 @@
 .nav-overlay__logo {
   position: absolute;
   left: 50%;
-  bottom: 1rem;
-  width: 135px;
+  bottom: min(1rem, 1.8vh);
+  width: min(135px, 15vh);
   transform: translateX(-50%);
 }
 

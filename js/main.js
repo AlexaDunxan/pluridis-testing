@@ -138,16 +138,38 @@ if (!("IntersectionObserver" in window) || prefersReducedMotion) {
 }
 
 /* 4. SPONSORS BAND
-   Copies the list of logos once, so the band scrolls in an endless loop
-   (the animation itself is in css/styles.css, section "Sponsors").
-   The copy is hidden from screen readers so logos aren't read twice.
+   Repeats the list of logos so the band is always wider than the screen
+   (even with only a few sponsors), then copies that whole set once more
+   so it scrolls in an endless loop (animation in css/styles.css,
+   section "Sponsors"). Copies are hidden from screen readers and skipped
+   by the Tab key, so each sponsor is only read / focused once.
    ========================================================================== */
 const sponsorsTrack = document.querySelector(".sponsors__track");
 
-if (sponsorsTrack) {
-  [...sponsorsTrack.children].forEach((item) => {
+function addSponsorCopies(items) {
+  items.forEach((item) => {
     const copy = item.cloneNode(true);
     copy.setAttribute("aria-hidden", "true");
+    copy.querySelectorAll("a").forEach((link) => (link.tabIndex = -1));
     sponsorsTrack.appendChild(copy);
   });
+}
+
+function fillSponsorsBand() {
+  const originals = [...sponsorsTrack.children];
+  const bandWidth = sponsorsTrack.parentElement.offsetWidth;
+
+  // 1. repeat until one set is at least as wide as the band (max 20 rounds)
+  for (let i = 0; i < 20 && sponsorsTrack.scrollWidth < bandWidth; i++) {
+    addSponsorCopies(originals);
+  }
+
+  // 2. copy that whole set once, so moving by half its width loops seamlessly
+  addSponsorCopies([...sponsorsTrack.children]);
+}
+
+// Wait for the logos to load: their width is needed to measure the band
+if (sponsorsTrack) {
+  if (document.readyState === "complete") fillSponsorsBand();
+  else window.addEventListener("load", fillSponsorsBand);
 }
