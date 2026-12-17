@@ -4,6 +4,11 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>tick, tick… BOOM! — Pluridis</title>
+    <!-- Favicon (browser tab icon): favicon.svg for modern browsers,
+         favicon.ico as a backup, apple-touch-icon.png for iPhone home screens -->
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="favicon.ico" sizes="48x48" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
     <meta
       name="description"
       content="tick, tick… BOOM!, la comédie musicale de Jonathan Larson, du 12 au 20 février 2027 à la Comédie Royale Claude Volter. Une production Pluridis."
@@ -12,10 +17,22 @@
     <!-- Fonts (Google Fonts). This page also uses Unbounded, Fraunces and Archivo. -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- Loaded without blocking the page: the text shows right away in a
+         fallback font and switches to the real fonts as soon as they arrive -->
     <link
+      rel="preload"
+      as="style"
       href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=Roboto+Condensed:wght@300;400;500;700&family=Unbounded:wght@400;700;900&family=Fraunces:ital,opsz,wght@1,9..144,400;1,9..144,600&family=Archivo:wght@400;500;700&display=swap"
-      rel="stylesheet"
+      onload="
+        this.onload = null;
+        this.rel = 'stylesheet';
+      "
     />
+    <noscript
+      ><link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=Roboto+Condensed:wght@300;400;500;700&family=Unbounded:wght@400;700;900&family=Fraunces:ital,opsz,wght@1,9..144,400;1,9..144,600&family=Archivo:wght@400;500;700&display=swap"
+    /></noscript>
 
     <!-- Tells the CSS that JavaScript is on, so the entrance animations can
          hide their elements from the very first frame (no flash on load) -->
@@ -54,7 +71,13 @@
 
         <!-- Logo always goes back to the home page (keep href="index.html" on every page) -->
         <a class="nav__logo" href="index.html">
-          <img src="images/logo.svg" alt="Pluridis — accueil" />
+          <img
+            src="images/logo.svg"
+            alt="Pluridis — accueil"
+            width="218"
+            height="133"
+            fetchpriority="high"
+          />
         </a>
 
         <a
@@ -69,7 +92,13 @@
 
     <main class="ttb">
       <!-- Faint Pluridis logo in the background, fixed to the screen (like on À propos) -->
-      <img class="ttb__bg-logo" src="images/logo-outline.svg" alt="" />
+      <img
+        class="ttb__bg-logo"
+        src="images/logo-outline.svg"
+        alt=""
+        width="1568"
+        height="1266"
+      />
 
       <!-- =========================================================
            1. HERO
@@ -78,8 +107,11 @@
         <div class="ttb-hero__inner">
           <img
             class="ttb-hero__poster"
+            fetchpriority="high"
             src="images/affiche-tick-tick-boom.jpg"
             alt="Affiche de tick, tick… BOOM!, la comédie musicale, du 12 au 20 février à la Comédie Royale Claude Volter"
+            width="700"
+            height="990"
           />
 
           <div class="ttb-hero__content">
@@ -152,9 +184,11 @@
                 class="ttb-panel__poster"
                 src="images/affiche-tick-tick-boom.jpg"
                 alt=""
+                width="700"
+                height="990"
               />
               <div>
-                <p class="ttb-label">Réservations</p>
+                <h2 class="ttb-label">Réservations</h2>
                 <p class="ttb-panel__dates">12 &gt; 20<br />FÉV. 2027</p>
               </div>
             </div>
@@ -232,7 +266,7 @@
         <div class="ttb-content">
           <!-- Le spectacle -->
           <section class="ttb-section" id="spectacle">
-            <p class="ttb-label" data-reveal>Le spectacle</p>
+            <h2 class="ttb-label" data-reveal>Le spectacle</h2>
             <p class="ttb-lead" data-reveal>
               Et si vous deviez choisir entre la vie dont vous rêvez et celle
               qui s'offre à vous ?
@@ -283,7 +317,7 @@
 
           <!-- La distribution -->
           <section class="ttb-section" id="distribution">
-            <p class="ttb-label" data-reveal>La distribution</p>
+            <h2 class="ttb-label" data-reveal>La distribution</h2>
 
             <!-- One block per actor. Photos are in images/cast/
                  (cropped to 520 × 640 px, ratio 13 : 16). -->
@@ -292,6 +326,8 @@
                 class="cast__photo"
                 src="images/cast/loic.jpg"
                 alt="Loïc Suberville"
+                width="800"
+                height="983"
               />
               <div class="cast__info">
                 <h3 class="cast__role">Jon</h3>
@@ -308,6 +344,8 @@
                 class="cast__photo"
                 src="images/cast/lucie.jpg"
                 alt="Lucie Hoellinger"
+                width="800"
+                height="983"
               />
               <div class="cast__info">
                 <h3 class="cast__role">Susan</h3>
@@ -324,6 +362,8 @@
                 class="cast__photo"
                 src="images/cast/danny.jpg"
                 alt="Danny Jay Harper"
+                width="800"
+                height="983"
               />
               <div class="cast__info">
                 <h3 class="cast__role">Michael</h3>
@@ -334,11 +374,14 @@
                 </p>
               </div>
             </article>
+
+            <!-- Photo credit for the portraits -->
+            <p class="photo-credit">Portraits : Mari Fabri</p>
           </section>
 
           <!-- L'équipe créative -->
           <section class="ttb-section" id="equipe-creative">
-            <p class="ttb-label" data-reveal>L'équipe créative</p>
+            <h2 class="ttb-label" data-reveal>L'équipe créative</h2>
             <dl class="crew" data-reveal>
               <div class="crew__item">
                 <dt>Mise en scène · scénographie</dt>
@@ -394,7 +437,7 @@
 
           <!-- Toutes les dates. class="is-weekend" = highlighted tile -->
           <section class="ttb-section" id="dates">
-            <p class="ttb-label" data-reveal>Toutes les dates</p>
+            <h2 class="ttb-label" data-reveal>Toutes les dates</h2>
             <ul class="dates" data-reveal>
               <li class="date">
                 <p class="date__day">
@@ -547,6 +590,8 @@
               class="ttb-banner__venue"
               src="images/comedie-claude-volter.png"
               alt="Comédie Royale Claude Volter"
+              width="351"
+              height="240"
             />
           </div>
         </div>
@@ -563,6 +608,8 @@
             class="site-footer__logo"
             src="images/logo.svg"
             alt="Pluridis — accueil"
+            width="218"
+            height="133"
           />
         </a>
 

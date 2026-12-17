@@ -6,6 +6,11 @@
     <title>
       Pluridis — tick, tick… BOOM! à la Comédie Royale Claude Volter
     </title>
+    <!-- Favicon (browser tab icon): favicon.svg for modern browsers,
+         favicon.ico as a backup, apple-touch-icon.png for iPhone home screens -->
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="favicon.ico" sizes="48x48" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
     <meta
       name="description"
       content="Pluridis est une jeune association belge de production de théâtre et de comédie musicale. tick, tick… BOOM! du 12 au 20 février 2027."
@@ -14,10 +19,22 @@
     <!-- Fonts (Google Fonts). See README for self-hosting, which is better for GDPR. -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- Loaded without blocking the page: the text shows right away in a
+         fallback font and switches to the real fonts as soon as they arrive -->
     <link
+      rel="preload"
+      as="style"
       href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=Roboto+Condensed:wght@400;500;700&display=swap"
-      rel="stylesheet"
+      onload="
+        this.onload = null;
+        this.rel = 'stylesheet';
+      "
     />
+    <noscript
+      ><link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=Roboto+Condensed:wght@400;500;700&display=swap"
+    /></noscript>
 
     <!-- Tells the CSS that JavaScript is on, so the entrance animations can
          hide their elements from the very first frame (no flash on load) -->
@@ -25,6 +42,13 @@
       document.documentElement.classList.add("js");
     </script>
 
+    <!-- Hero photo (a CSS background): start downloading it right away -->
+    <link
+      rel="preload"
+      as="image"
+      href="images/hero-repetition.jpg"
+      fetchpriority="high"
+    />
     <link rel="stylesheet" href="css/styles.css" />
     <link rel="stylesheet" href="css/nav-overlay.css" />
   </head>
@@ -54,7 +78,13 @@
 
         <!-- Logo always goes back to the home page (keep href="index.html" on every page) -->
         <a class="nav__logo" href="index.html">
-          <img src="images/logo.svg" alt="Pluridis — accueil" />
+          <img
+            src="images/logo.svg"
+            alt="Pluridis — accueil"
+            width="218"
+            height="133"
+            fetchpriority="high"
+          />
         </a>
 
         <a
@@ -95,6 +125,11 @@
                 >Le spectacle</a
               >
             </div>
+
+            <!-- Photo credit. Desktop & tablet: sideways at the bottom right
+                 of the screen. Phones: small line under the buttons.
+                  -->
+            <p class="hero__photo-credit">Photo : Youri Pays</p>
           </div>
 
           <!-- Rights credits (required by the licence — keep the wording as given) -->
@@ -159,7 +194,13 @@
 
         <!-- Red star at the end of the line. Its position is set in css/styles.css
              (.flow__star): keep it on the path's last point (1110 1418). -->
-        <img class="flow__star" src="images/star.svg" alt="" />
+        <img
+          class="flow__star"
+          src="images/star.svg"
+          alt=""
+          width="51"
+          height="45"
+        />
 
         <!-- =========================================================
            INTRO / ABOUT
@@ -170,15 +211,15 @@
         <section class="intro" id="a-propos">
           <div class="container">
             <h2 class="intro__title" data-reveal>
-              <strong>Tout projet commence avec une scène vide.</strong>
-              <span>Voici là notre.</span>
+              <strong>Les grandes comedies musicales enfin en français.</strong>
+              <span>C'est notre pari.</span>
             </h2>
 
             <p class="intro__text" data-reveal>
               <strong>Pluridis</strong> est une jeune association de production
               belge de théâtre et de comédie musicale. Notre ambition : faire
-              découvrir au public francophone un répertoire exigeant, souvent
-              anglo-saxon, avec un niveau de création professionnel.
+              découvrir au public francophone un répertoire anglo-saxon, avec un
+              niveau de création professionnel.
             </p>
 
             <a class="btn btn--white" href="a-propos.html" data-reveal
@@ -212,6 +253,8 @@
                     class="sponsor__logo"
                     src="images/sponsors/la-ferme.svg"
                     alt="La Ferme!"
+                    width="176"
+                    height="60"
                   />
                 </a>
               </li>
@@ -227,6 +270,8 @@
                     class="sponsor__logo sponsor__logo--tall"
                     src="images/sponsors/comedie-volter.png"
                     alt="Comédie Royale Claude Volter"
+                    width="351"
+                    height="240"
                   />
                 </a>
               </li>
@@ -245,9 +290,15 @@
             <div class="news__list">
               <article class="news-card" data-reveal>
                 <div class="news-card__image">
+                  <!-- Same photo as on the show page. object-position moves
+                       it inside the circle: the 2nd value = up/down
+                       (0% = top of the photo, 100% = bottom). -->
                   <img
-                    src="images/news-1.jpg"
+                    src="images/cast/loic.jpg"
                     alt="Portrait de Loïc Suberville"
+                    width="1536"
+                    height="1887"
+                    style="object-position: center 10%"
                   />
                 </div>
                 <p class="news-card__category">Distribution</p>
@@ -262,6 +313,8 @@
                   <img
                     src="images/news-2.jpg"
                     alt="Lucie, Loïc et Danny en répétition"
+                    width="800"
+                    height="800"
                   />
                 </div>
                 <p class="news-card__category">Résidence</p>
@@ -442,6 +495,8 @@
             class="site-footer__logo"
             src="images/logo.svg"
             alt="Pluridis — accueil"
+            width="218"
+            height="133"
           />
         </a>
 

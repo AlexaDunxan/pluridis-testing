@@ -82,6 +82,7 @@ ul {
 img {
   display: block;
   max-width: 100%;
+  height: auto; /* the width/height in the HTML only reserve the space while loading */
 }
 
 a {
@@ -445,6 +446,38 @@ a {
   font-size: 0.8rem;
   font-weight: 500;
   line-height: 1.25;
+}
+
+/* Photo credit: small, sideways on the right edge of the hero photo,
+   reading from bottom to top. Same colour as the credits. */
+.hero__photo-credit {
+  position: absolute;
+  /* Bottom of the first screen: 100vh = screen height, minus 1.5rem of margin
+     (svh = the visible height on phones, ignoring the browser bars) */
+  top: calc(100vh - 1.5rem);
+  top: calc(100svh - 1.5rem);
+  right: 1.1rem; /* distance from the right edge of the screen */
+  writing-mode: vertical-rl;
+  transform: translateY(-100%) rotate(180deg); /* sits above that line, reads bottom to top */
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+/* Small photo credit under a group of photos (team cards on À propos,
+   cast on the show page). Same look as the hero photo credit on phones. */
+.photo-credit {
+  margin-top: 1rem;
+  color: var(--text-muted);
+  font-size: 0.65rem;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+}
+
+.photo-credit--right {
+  text-align: right;
 }
 
 /* 7. FLOW — red background + decorative line
@@ -1397,6 +1430,17 @@ a {
   /* Space between the buttons and the credits below them */
   .hero__inner {
     gap: 1.25rem;
+  }
+
+  /* Photo credit: on phones, a small horizontal line under the buttons */
+  .hero__photo-credit {
+    position: static;
+    margin-top: 0.8rem;
+    writing-mode: horizontal-tb;
+    transform: none;
+    font-size: 0.65rem; /* size on phones */
+    font-weight: 400; /* thinner than on desktop */
+    letter-spacing: 0.02em;
   }
 
   /* Legal credits: smaller and quieter, under a thin line */
